@@ -7,26 +7,33 @@ import { imagery, plateCaptions } from "../../data/presentation";
 const copy = narrative.movement;
 ---
 
-{/* Chapter Three — a travel account: Jackson's South Platte panorama breaks
-    the narrative between the lead and the body, the handcart plate sits with
-    the body text, then the route map takes over. */}
-<section id="movement" aria-labelledby="movement-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-32">
+{/* Chapter Three — route-first exhibit: the trail explorer gets its own
+    panel immediately after the lead; Jackson's panorama and the handcart
+    plate follow as the journey's imagery, with the body text alongside. */}
+<section id="movement" aria-labelledby="movement-heading" class="relative overflow-hidden bg-paper py-28 text-ink">
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
     <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
       <span id="movement-heading">{copy.title}</span>
     </SectionHeading>
 
-    <p class="mt-8 max-w-3xl font-serif text-[1.4rem] leading-relaxed text-ink/90">
+    <p class="mt-8 max-w-3xl font-serif text-[1.4rem] leading-relaxed text-ink/90 first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-rust">
       {copy.lead}
     </p>
 
-    <figure class="mt-10">
+    <div class="mt-12 border border-aged bg-cream p-4 sm:p-6">
+      <h3 class="font-display text-2xl text-rust">{copy.interactiveHint}</h3>
+      <div class="mt-5">
+        <MigrationRoutes client:load />
+      </div>
+    </div>
+
+    <figure class="mt-14">
       <img
         src={imagery.movement}
         alt={imagery.movementAlt}
         loading="lazy"
         decoding="async"
-        class="aspect-[21/9] w-full border border-ink/20 object-cover object-[center_60%]"
+        class="aspect-[21/9] w-full border border-aged object-cover object-[center_60%]"
       />
       <figcaption class="mt-3 font-display text-lg italic text-ink/70">
         {plateCaptions.southPlatte}
@@ -34,13 +41,10 @@ const copy = narrative.movement;
     </figure>
 
     <div class="mt-12 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-6">
-        <p class="max-w-xl font-serif text-lg leading-relaxed text-ink/75">{copy.body}</p>
-        <h3 class="mt-8 font-display text-2xl text-rust">{copy.interactiveHint}</h3>
-      </div>
+      <p class="max-w-xl font-serif text-lg leading-relaxed text-ink/75 lg:col-span-6">{copy.body}</p>
 
       <figure class="lg:col-span-5 lg:col-start-8">
-        <div class="border border-ink/25 bg-cream p-2">
+        <div class="border border-aged bg-cream p-2">
           <img
             src={imagery.handcart}
             alt={imagery.handcartAlt}
@@ -53,10 +57,6 @@ const copy = narrative.movement;
           {copy.caption}
         </figcaption>
       </figure>
-    </div>
-
-    <div class="mt-16">
-      <MigrationRoutes client:load />
     </div>
   </div>
 </section>

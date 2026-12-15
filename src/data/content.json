@@ -31,14 +31,6 @@
         "href": "#continental"
       }
     ],
-    "primaryCta": {
-      "label": "Explore the story",
-      "href": "#vision"
-    },
-    "secondaryCta": {
-      "label": "Go to the map",
-      "href": "#acquiring"
-    },
     "navAria": {
       "primary": "Main",
       "mobile": "Mobile",

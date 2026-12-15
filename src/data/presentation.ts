@@ -39,8 +39,7 @@ export const presentation = {
   meta: content.meta,
 
   navLinks: content.site.navLinks,
-  primaryCta: content.site.primaryCta,
-  secondaryCta: content.site.secondaryCta,
+
 };
 
 /**

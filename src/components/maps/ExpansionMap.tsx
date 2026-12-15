@@ -37,7 +37,7 @@ export default function ExpansionMap() {
   return (
     <div>
       {/* Map */}
-      <div className="border-y border-aged bg-cream px-3 py-4 sm:px-5">
+      <div className="py-2">
         <svg
           viewBox={`0 0 ${MAP_W} ${MAP_H}`}
           className="h-auto w-full"
@@ -160,12 +160,14 @@ export default function ExpansionMap() {
         <div aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.article key={selected.id} {...detailMotion}>
-              <p className="font-display text-5xl font-light leading-none text-ink sm:text-6xl">
-                {formatExpansionYear(selected)}
-              </p>
-              <h3 className="mt-3 font-display text-2xl font-light italic text-rust sm:text-3xl">
-                {selected.title}
-              </h3>
+              <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+                <p className="font-display text-5xl font-light leading-none text-ink sm:text-6xl">
+                  {formatExpansionYear(selected)}
+                </p>
+                <h3 className="font-display text-2xl font-light italic text-rust sm:text-3xl">
+                  {selected.title}
+                </h3>
+              </div>
               <p className="mt-4 font-serif text-lg leading-relaxed text-ink/85">{selected.description}</p>
               <p className="mt-5 border-l-2 border-copper pl-4 font-serif text-base italic leading-relaxed text-ink/65">
                 {selected.significance}
@@ -234,18 +236,22 @@ export default function ExpansionMap() {
             })}
           </ul>
 
-          <ul className="mt-7 space-y-2 text-sm text-ink/60" aria-label={ui.legendGroupLabel}>
-            {TERRITORY_REGIONS.filter((r) => r.id !== "original").map((region) => (
-              <li key={region.id} className="flex items-center gap-3">
-                <span className="h-3 w-3 shrink-0 border border-ink/30" style={{ backgroundColor: region.fill }} aria-hidden="true" />
-                <span className={`font-sans text-base ${region.fromYear <= year ? "text-ink/85" : "text-ink/40"}`}>
-                  {regionLabel(region.id)}
-                </span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
+
+      <ul
+        className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2.5 border-t border-ink/15 pt-5 text-ink/60"
+        aria-label={ui.legendGroupLabel}
+      >
+        {TERRITORY_REGIONS.filter((r) => r.id !== "original").map((region) => (
+          <li key={region.id} className="flex items-center gap-2.5">
+            <span className="h-3 w-3 shrink-0 border border-ink/30" style={{ backgroundColor: region.fill }} aria-hidden="true" />
+            <span className={`font-sans text-base ${region.fromYear <= year ? "text-ink/85" : "text-ink/40"}`}>
+              {regionLabel(region.id)}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

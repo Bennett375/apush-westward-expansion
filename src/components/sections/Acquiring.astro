@@ -6,23 +6,28 @@ import { narrative } from "../../data/narrative";
 const copy = narrative.acquiring;
 ---
 
-<section id="acquiring" aria-labelledby="acquiring-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-32">
-
+{/* Chapter Two — map-first geographic exhibit: narrow text column beside a
+    dedicated map panel that occupies the majority of the width. */}
+<section id="acquiring" aria-labelledby="acquiring-heading" class="relative overflow-hidden bg-paper py-20 text-ink sm:py-24">
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
-    <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
-      <span id="acquiring-heading">{copy.title}</span>
-    </SectionHeading>
-
-    <div class="mt-10 max-w-3xl">
-      <p class="font-serif text-[1.4rem] leading-relaxed text-ink/90">
-        {copy.lead}
-      </p>
-      <p class="mt-5 font-serif text-lg leading-relaxed text-ink/75">{copy.body}</p>
-      <h3 class="mt-8 font-display text-2xl text-rust">{copy.interactiveHint}</h3>
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
+        <span id="acquiring-heading">{copy.title}</span>
+      </SectionHeading>
+      <h3 class="pb-2 font-display text-2xl text-rust">{copy.interactiveHint}</h3>
     </div>
 
-    <div class="mt-10">
-      <ExpansionMap client:load />
+    <div class="mt-10 grid items-start gap-10 xl:grid-cols-12">
+      <div class="xl:col-span-4">
+        <p class="font-serif text-[1.4rem] leading-relaxed text-ink/90">
+          {copy.lead}
+        </p>
+        <p class="mt-5 font-serif text-lg leading-relaxed text-ink/75">{copy.body}</p>
+      </div>
+
+      <div class="border border-aged bg-cream p-4 sm:p-6 xl:col-span-8">
+        <ExpansionMap client:load />
+      </div>
     </div>
   </div>
 </section>

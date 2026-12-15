@@ -47,7 +47,7 @@ export default function MigrationRoutes() {
       </div>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
-        <div className="border border-ink/20 bg-cream p-3 sm:p-5">
+        <div className="border border-aged bg-paper p-3 sm:p-5">
           <svg
             viewBox={`0 0 ${MAP_W} ${MAP_H}`}
             className="h-auto w-full"
@@ -133,11 +133,11 @@ export default function MigrationRoutes() {
                 {selected.name}
               </h3>
               <dl className="mt-7 space-y-5">
-                <div>
+                <div className="border-t border-ink/15 pt-4">
                   <dt className="font-sans text-sm font-medium text-ink/55">{ui.panelLabels.who}</dt>
                   <dd className="mt-1.5 font-serif text-lg leading-relaxed text-ink/85">{selected.who}</dd>
                 </div>
-                <div>
+                <div className="border-t border-ink/15 pt-4">
                   <dt className="font-sans text-sm font-medium text-ink/55">{ui.panelLabels.why}</dt>
                   <dd className="mt-1.5 font-serif text-lg leading-relaxed text-ink/85">{selected.why}</dd>
                 </div>

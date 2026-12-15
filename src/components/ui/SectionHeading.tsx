@@ -39,7 +39,7 @@ export default function SectionHeading({
           isLight ? "text-rust" : "text-copperlight"
         }`}
       >
-        {eyebrow}
+        {eyebrow.replace(/\s*·\s*$/, "")}
       </p>
       <Tag
         className={`mt-3 font-display text-[clamp(2.15rem,4.4vw,3.5rem)] font-normal leading-[1.08] tracking-tight text-balance ${

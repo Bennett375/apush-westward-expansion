@@ -32,7 +32,7 @@ export default function PoliticalTimeline() {
         {slaveryEvents.map((event) => {
           const isActive = event.id === activeId;
           return (
-            <li key={event.id} className="relative">
+            <li key={event.id} className="relative border-b border-ink/10 last:border-b-0">
               <span
                 className={`absolute -left-[5px] top-7 h-2.5 w-2.5 rounded-full transition-colors ${
                   isActive ? "bg-copper ring-4 ring-copper/25" : "bg-ink/35"
@@ -61,7 +61,7 @@ export default function PoliticalTimeline() {
 
       {/* Detail panel */}
       <div className="min-w-0">
-        <div className="border border-ink/20 bg-cream p-6 sm:p-8">
+        <div className="border border-aged bg-cream p-6 sm:p-8">
           <div aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.article key={active.id} {...detailMotion}>
@@ -101,7 +101,7 @@ export default function PoliticalTimeline() {
         </div>
 
         {/* Schematic: Louisiana Purchase & the 36°30′ line */}
-        <div className="mt-6 border border-ink/20 bg-cream p-5 sm:p-6">
+        <div className="mt-6 border border-aged bg-cream p-5 sm:p-6">
           <p className="font-display text-xl italic text-ink/70">
             {ui.diagramTitle}
           </p>

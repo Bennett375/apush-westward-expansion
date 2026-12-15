@@ -6,42 +6,42 @@ import { imagery, plateCaptions } from "../../data/presentation";
 const copy = narrative.vision;
 ---
 
-{/* Chapter One — painting first: Gast's "American Progress" fills the opening
-    as the ideology made visible; the explanatory text follows beneath it. */}
-<section id="vision" aria-labelledby="vision-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-32">
+{/* Chapter One — image-led introduction: Gast's "American Progress" plate
+    anchors the left of the composition; the text sits lowered beside it. */}
+<section id="vision" aria-labelledby="vision-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-28">
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
-    <div class="text-center">
-      <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
-        <span id="vision-heading">{copy.title}</span>
-      </SectionHeading>
-    </div>
+    <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
+      <span id="vision-heading">{copy.title}</span>
+    </SectionHeading>
 
-    <figure class="mx-auto mt-12 max-w-5xl">
-      <div class="border border-aged bg-cream p-2.5">
-        <img
-          src={imagery.vision}
-          alt={imagery.visionAlt}
-          loading="lazy"
-          decoding="async"
-          class="h-auto w-full"
-        />
+    <div class="mt-12 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <figure class="lg:col-span-7">
+        <div class="border border-aged bg-cream p-2.5">
+          <img
+            src={imagery.vision}
+            alt={imagery.visionAlt}
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full"
+          />
+        </div>
+        <figcaption class="mt-4">
+          <span class="font-display text-lg italic text-ink/85">
+            {copy.captionLeft} · {copy.captionRight}
+          </span>
+          <span class="mt-1 block text-sm leading-relaxed text-ink/55">{plateCaptions.americanProgress}</span>
+        </figcaption>
+      </figure>
+
+      <div class="lg:col-span-5 lg:mt-24">
+        <p class="font-serif text-[1.4rem] leading-relaxed text-ink/90">
+          {copy.lead}
+        </p>
+        <p class="mt-5 font-serif text-lg leading-relaxed text-ink/75">{copy.body}</p>
       </div>
-      <figcaption class="mt-4 text-center">
-        <span class="font-display text-lg italic text-ink/85">
-          {copy.captionLeft} · {copy.captionRight}
-        </span>
-        <span class="mx-auto mt-1 block max-w-2xl text-sm leading-relaxed text-ink/55">{plateCaptions.americanProgress}</span>
-      </figcaption>
-    </figure>
-
-    <div class="mx-auto mt-16 grid max-w-5xl gap-8 text-left md:grid-cols-2 md:gap-12">
-      <p class="font-serif text-[1.4rem] leading-relaxed text-ink/90">
-        {copy.lead}
-      </p>
-      <p class="font-serif text-lg leading-relaxed text-ink/75 md:pt-2">{copy.body}</p>
     </div>
 
-    <p class="mx-auto mt-16 max-w-3xl text-center font-display text-3xl italic leading-snug text-rust sm:text-4xl">
+    <p class="mt-16 max-w-2xl font-display text-3xl italic leading-snug text-rust sm:text-4xl">
       {copy.pullLine}
     </p>
   </div>

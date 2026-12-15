@@ -88,8 +88,7 @@ export interface Content {
     skipLink: string;
     wordmark: string;
     navLinks: NavLink[];
-    primaryCta: NavLink;
-    secondaryCta: NavLink;
+
     navAria: {
       primary: string;
       mobile: string;

@@ -8,23 +8,28 @@ const copy = narrative.slavery;
 
 {/* Chapter Five — legislation examined like a broadsheet: double rule,
     narrow single column of text, then the political timeline. */}
-<section id="slavery" aria-labelledby="slavery-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-32">
+<section id="slavery" aria-labelledby="slavery-heading" class="relative overflow-hidden bg-paper py-28 text-ink">
   <div class="absolute inset-x-0 top-0" aria-hidden="true">
     <div class="h-[3px] bg-copper/70"></div>
     <div class="mt-[3px] h-px bg-aged"></div>
   </div>
 
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
-    <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
-      <span id="slavery-heading">{copy.title}</span>
-    </SectionHeading>
+    <div class="text-center">
+      <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
+        <span id="slavery-heading">{copy.title}</span>
+      </SectionHeading>
+    </div>
+    <div class="mt-10 border-b-4 border-double border-ink/50" aria-hidden="true"></div>
 
-    <div class="mt-10 max-w-3xl">
+    <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_1.3fr]">
       <p class="font-serif text-[1.4rem] leading-relaxed text-ink/90">
         {copy.lead}
       </p>
-      <p class="mt-5 font-serif text-lg leading-relaxed text-ink/75 first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-copperlight">{copy.body}</p>
-      <h3 class="mt-8 font-display text-2xl text-rust">{copy.interactiveHint}</h3>
+      <div>
+        <p class="font-serif text-lg leading-relaxed text-ink/75 first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-copperlight">{copy.body}</p>
+        <h3 class="mt-8 font-display text-2xl text-rust">{copy.interactiveHint}</h3>
+      </div>
     </div>
 
     <div class="mt-6">

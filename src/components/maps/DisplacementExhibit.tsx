@@ -48,7 +48,7 @@ export default function DisplacementExhibit() {
                     active ? "text-ink" : "text-ink/55 hover:text-ink"
                   }`}
                 >
-                  <span className={`font-mono text-[11px] tracking-widest2 ${active ? "text-rust" : "text-ink/40"}`}>
+                  <span className={`font-display text-2xl leading-none ${active ? "text-rust" : "text-ink/35"}`}>
                     {s.index}
                   </span>
                   <span className={`font-display text-lg leading-snug sm:text-xl ${active ? "italic" : ""}`}>
@@ -62,7 +62,7 @@ export default function DisplacementExhibit() {
         </ol>
 
         {/* Map */}
-        <div className="border border-ink/25 bg-cream p-3 sm:p-5">
+        <div className="border border-aged bg-paper p-3 sm:p-5">
           <svg
             viewBox={`0 0 ${MAP_W} ${MAP_H}`}
             className="h-auto w-full"
@@ -166,7 +166,7 @@ export default function DisplacementExhibit() {
       </div>
 
       {/* Step detail */}
-      <div className="mt-8 border border-ink/20 bg-paper p-6 sm:p-8" aria-live="polite">
+      <div className="mt-8 border border-aged bg-cream p-6 sm:p-8" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.article key={step.id} {...detailMotion}>
             <p className="font-display text-lg italic text-rust">
