@@ -123,20 +123,20 @@ export default function PoliticalTimeline() {
               style={{ transition: "stroke 500ms ease" }}
             />
             {!active.missouriLineInForce && (
-              <text x="400" y="158" textAnchor="end" fill="#C46A4A" fontSize="15" letterSpacing="2" fontFamily="IBM Plex Mono, monospace">
+              <text x="400" y="158" textAnchor="end" fill="#C46A4A" fontSize="15" letterSpacing="2" fontFamily="Newsreader, Georgia, serif">
                 {ui.repealedLabel}
               </text>
             )}
-            <text x="262" y="150" textAnchor="middle" fill="rgba(239,231,211,0.75)" fontSize="14" letterSpacing="2" fontFamily="IBM Plex Mono, monospace">
+            <text x="262" y="150" textAnchor="middle" fill="rgba(239,231,211,0.75)" fontSize="14" letterSpacing="2" fontFamily="Newsreader, Georgia, serif">
               {ui.northLabel}
             </text>
-            <text x="262" y="206" textAnchor="middle" fill="rgba(239,231,211,0.6)" fontSize="14" letterSpacing="2" fontFamily="IBM Plex Mono, monospace">
+            <text x="262" y="206" textAnchor="middle" fill="rgba(239,231,211,0.6)" fontSize="14" letterSpacing="2" fontFamily="Newsreader, Georgia, serif">
               {ui.southLabel}
             </text>
-            <text x="412" y="128" fill="rgba(239,231,211,0.5)" fontSize="12" letterSpacing="2" fontFamily="IBM Plex Mono, monospace" transform="rotate(90 412 128)">
+            <text x="412" y="128" fill="rgba(239,231,211,0.5)" fontSize="12" letterSpacing="2" fontFamily="Newsreader, Georgia, serif" transform="rotate(90 412 128)">
               {ui.mississippiLabel}
             </text>
-            <text x="262" y="14" textAnchor="middle" fill="rgba(239,231,211,0.45)" fontSize="12" letterSpacing="2" fontFamily="IBM Plex Mono, monospace">
+            <text x="262" y="14" textAnchor="middle" fill="rgba(239,231,211,0.45)" fontSize="12" letterSpacing="2" fontFamily="Newsreader, Georgia, serif">
               {ui.territoryLabel}
             </text>
           </svg>

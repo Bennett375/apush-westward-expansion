@@ -135,11 +135,12 @@ export interface Content {
   };
   expansionMap: {
     mapAriaTemplate: string;
+    cartoucheTitle: string;
+    cartoucheSubtitle: string;
     contextLabels: { mexico: string; britishNorthAmerica: string; north: string };
     regionLabels: Record<string, string>;
     sliderGroupLabel: string;
     sliderAriaLabel: string;
-    sliderHint: string;
     valueTextTemplate: string;
     milestonesGroupLabel: string;
     legendGroupLabel: string;
@@ -191,7 +192,6 @@ export interface Content {
       nextEvent: string;
       scrubberGroupLabel: string;
       scrubberAriaLabel: string;
-      sliderHint: string;
       milestonesGroupLabel: string;
       valueTextTemplate: string;
     };
@@ -202,21 +202,12 @@ export interface Content {
     heading: string;
     items: Array<{ name: string; href: string; note: string }>;
   };
-  closing: {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    ctaLabel: string;
-    ctaHref: string;
-    note: string;
-  };
   ornaments: { compassNorth: string };
   imageryAlt: {
     hero: string;
     vision: string;
     movement: string;
     railroad: string;
-    closing: string;
     handcart: string;
     trailOfTears: string;
   };

@@ -71,6 +71,9 @@ export default function DisplacementExhibit() {
           >
             <path d={CONUS_PATH} fill="#EDE3CB" stroke="rgba(19,17,16,0.55)" strokeWidth="1.5" />
 
+            <rect x="8" y="8" width={MAP_W - 16} height={MAP_H - 16} fill="none" stroke="rgba(19,17,16,0.45)" strokeWidth="1.5" />
+            <rect x="15" y="15" width={MAP_W - 30} height={MAP_H - 30} fill="none" stroke="rgba(19,17,16,0.2)" />
+
             {/* Mississippi orientation line */}
             <path
               d={pathFrom(MISSISSIPPI, false)}
@@ -86,7 +89,7 @@ export default function DisplacementExhibit() {
               fill="rgba(19,17,16,0.5)"
               fontSize="13"
               letterSpacing="2"
-              fontFamily="IBM Plex Mono, monospace"
+              fontFamily="Newsreader, Georgia, serif"
             >
               {labels.mississippi}
             </text>
@@ -108,7 +111,7 @@ export default function DisplacementExhibit() {
               fill="#7A3B22"
               fontSize="14"
               letterSpacing="1.5"
-              fontFamily="IBM Plex Mono, monospace"
+              fontFamily="Newsreader, Georgia, serif"
               opacity={step.emphasis === "route" ? 0.55 : 0.95}
             >
               {labels.homelands}
@@ -134,10 +137,10 @@ export default function DisplacementExhibit() {
                   <g>
                     <circle cx={sx} cy={sy} r="6" fill="#131110" stroke="#EFE7D3" strokeWidth="2" />
                     <circle cx={ex} cy={ey} r="7" fill="#7A3B22" stroke="#EFE7D3" strokeWidth="2.5" />
-                    <text x={ex} y={ey + 34} textAnchor="middle" fill="#7A3B22" fontSize="14" letterSpacing="2" fontFamily="IBM Plex Mono, monospace">
+                    <text x={ex} y={ey + 34} textAnchor="middle" fill="#7A3B22" fontSize="14" letterSpacing="2" fontFamily="Newsreader, Georgia, serif">
                       {labels.indianTerritory}
                     </text>
-                    <text x={ex} y={ey + 54} textAnchor="middle" fill="rgba(19,17,16,0.6)" fontSize="12" letterSpacing="1.5" fontFamily="IBM Plex Mono, monospace">
+                    <text x={ex} y={ey + 54} textAnchor="middle" fill="rgba(19,17,16,0.6)" fontSize="12" letterSpacing="1.5" fontFamily="Newsreader, Georgia, serif">
                       {labels.oklahomaNote}
                     </text>
                   </g>
@@ -152,7 +155,7 @@ export default function DisplacementExhibit() {
                 <text
                   x={xy([-84.5, 30.8])[0]} y={xy([-84.5, 30.8])[1]}
                   textAnchor="middle" fill="#131110" fontSize="13" letterSpacing="2"
-                  fontFamily="IBM Plex Mono, monospace"
+                  fontFamily="Newsreader, Georgia, serif"
                 >
                   {labels.removalAuthorized}
                 </text>

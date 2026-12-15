@@ -60,6 +60,9 @@ export default function MigrationRoutes() {
           >
             <path d={CONUS_PATH} fill="#E9DFC6" stroke="rgba(19,17,16,0.5)" strokeWidth="1.5" />
 
+            <rect x="8" y="8" width={MAP_W - 16} height={MAP_H - 16} fill="none" stroke="rgba(19,17,16,0.45)" strokeWidth="1.5" />
+            <rect x="15" y="15" width={MAP_W - 30} height={MAP_H - 30} fill="none" stroke="rgba(19,17,16,0.2)" />
+
             {/* unselected routes, faint dashed */}
             {migrationRoutes
               .filter((r) => r.id !== selectedId)
@@ -98,7 +101,7 @@ export default function MigrationRoutes() {
               return (
                 <g>
                   <circle cx={sx} cy={sy} r="6" fill="#EFE7D3" stroke="#131110" strokeWidth="2" />
-                  <text x={sx - 12} y={sy - 14} textAnchor="end" fill="#131110" fontSize="14" letterSpacing="1.5" fontFamily="IBM Plex Mono, monospace">
+                  <text x={sx - 12} y={sy - 14} textAnchor="end" fill="#131110" fontSize="14" letterSpacing="1.5" fontFamily="Newsreader, Georgia, serif">
                     {ui.trailheadLabel}
                   </text>
                   <circle cx={ex} cy={ey} r="7" fill="#A85936" stroke="#EFE7D3" strokeWidth="2.5" />
@@ -109,7 +112,7 @@ export default function MigrationRoutes() {
                     fill="#A85936"
                     fontSize="15"
                     letterSpacing="2"
-                    fontFamily="IBM Plex Mono, monospace"
+                    fontFamily="Newsreader, Georgia, serif"
                     style={{ paintOrder: "stroke", stroke: "rgba(246,240,225,0.9)", strokeWidth: 4 }}
                   >
                     {selected.toLabel.toUpperCase()}

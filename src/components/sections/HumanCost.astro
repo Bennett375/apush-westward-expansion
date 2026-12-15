@@ -7,39 +7,37 @@ import { imagery, plateCaptions } from "../../data/presentation";
 const copy = narrative.humanCost;
 ---
 
-{/* Chapter Four — document-oriented: the removal painting as a framed plate
-    beside the text, above the stepped exhibit. */}
+{/* Chapter Four — archive dossier: narrative text first, the removal painting
+    filed beneath it as a plate, then the stepped exhibit. */}
 <section id="human-cost" aria-labelledby="human-cost-heading" class="relative overflow-hidden bg-cream py-24 text-ink sm:py-32">
   <div class="absolute inset-x-0 top-0 h-px bg-ink/20" aria-hidden="true"></div>
 
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
-    <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-7">
-        <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
-          <span id="human-cost-heading">{copy.title}</span>
-        </SectionHeading>
-        <p class="mt-8 font-display text-xl leading-relaxed text-ink/90 sm:text-2xl">
-          {copy.lead}
-        </p>
-        <p class="mt-5 max-w-prose leading-relaxed text-ink/70">{copy.body}</p>
-        <p class="mt-8 font-display text-xl italic text-rust">{copy.interactiveHint}</p>
-      </div>
-
-      <figure class="lg:col-span-4 lg:col-start-9 lg:mt-28">
-        <div class="border border-ink/30 bg-paper p-2">
-          <img
-            src={imagery.trailOfTears}
-            alt={imagery.trailOfTearsAlt}
-            loading="lazy"
-            decoding="async"
-            class="aspect-[16/9] w-full object-cover"
-          />
-        </div>
-        <figcaption class="mt-3 font-display text-base italic leading-relaxed text-ink/70">
-          {plateCaptions.trailOfTears}
-        </figcaption>
-      </figure>
+    <div class="max-w-3xl">
+      <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
+        <span id="human-cost-heading">{copy.title}</span>
+      </SectionHeading>
+      <p class="mt-8 font-display text-xl leading-relaxed text-ink/90 sm:text-2xl">
+        {copy.lead}
+      </p>
+      <p class="mt-5 leading-relaxed text-ink/70">{copy.body}</p>
+      <h3 class="mt-8 font-display text-2xl text-rust">{copy.interactiveHint}</h3>
     </div>
+
+    <figure class="mt-12 max-w-xl">
+      <div class="border border-ink/30 bg-paper p-2">
+        <img
+          src={imagery.trailOfTears}
+          alt={imagery.trailOfTearsAlt}
+          loading="lazy"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover"
+        />
+      </div>
+      <figcaption class="mt-3 font-display text-base italic leading-relaxed text-ink/70">
+        {plateCaptions.trailOfTears}
+      </figcaption>
+    </figure>
 
     <div class="mt-16">
       <DisplacementExhibit client:load />

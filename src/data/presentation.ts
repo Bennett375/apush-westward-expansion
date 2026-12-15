@@ -1,6 +1,6 @@
 /**
  * presentation.ts — site identity assembled from ./content.json.
- * All words live in content.json (`site`, `hero`, `meta`, `closing`,
+ * All words live in content.json (`site`, `hero`, `meta`,
  * `imageryAlt`); only image URLs (assets, not text) are defined here.
  */
 import { content } from "./content";
@@ -18,8 +18,6 @@ export interface Imagery {
   trailOfTearsAlt: string;
   railroad: string;
   railroadAlt: string;
-  closing: string;
-  closingAlt: string;
 }
 
 const base = import.meta.env.BASE_URL;
@@ -39,9 +37,6 @@ export const presentation = {
   heroDescription: content.hero.description,
   heroCoordinates: content.hero.coordinates,
 
-  closingHeading: content.closing.heading,
-  closingBody: content.closing.body,
-
   meta: content.meta,
 
   navLinks: content.site.navLinks,
@@ -50,8 +45,8 @@ export const presentation = {
 };
 
 /**
- * Imagery — supplied historical images in public/images/ (optimized copies),
- * plus the closing Unsplash landscape. Alt texts and captions are copy and
+ * Imagery — supplied historical images in public/images/ (optimized copies).
+ * Alt texts and captions are copy and
  * live in content.json (`imageryAlt`, `imageryCaptions`). Paths are prefixed
  * with Astro's BASE_URL so they resolve under a GitHub Pages subpath.
  */
@@ -68,9 +63,6 @@ export const imagery: Imagery = {
   trailOfTearsAlt: content.imageryAlt.trailOfTears,
   railroad: `${base}images/promontory-meeting.jpg`,
   railroadAlt: content.imageryAlt.railroad,
-  closing:
-    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2000&auto=format&fit=crop",
-  closingAlt: content.imageryAlt.closing,
 };
 
 /** Plate captions for the supplied images (from content.json). */

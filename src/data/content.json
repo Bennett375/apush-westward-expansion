@@ -1,5 +1,5 @@
 {
-  "_about": "THIS IS THE ONE FILE TO EDIT FOR ALL WEBSITE TEXT. Every heading, paragraph, label, caption, accessibility string, and button on the site lives here, grouped by the component that displays it (site, hero, chapters, expansionMap, migrations, displacement, slavery, capstone, sources, closing). Edit the words freely — keep the keys and the {placeholders} in templates intact. Numbers, ids, colors, and map coordinates are structure, not prose: trail/region coordinates live in src/components/maps/usGeography.ts and src/data/migrations.ts (GEOMETRY) and should only change with care. See README.md ('Editing all text').",
+  "_about": "THIS IS THE ONE FILE TO EDIT FOR ALL WEBSITE TEXT. Every heading, paragraph, label, caption, accessibility string, and button on the site lives here, grouped by the component that displays it (site, hero, chapters, expansionMap, migrations, displacement, slavery, capstone, sources). Edit the words freely — keep the keys and the {placeholders} in templates intact. Numbers, ids, colors, and map coordinates are structure, not prose: trail/region coordinates live in src/components/maps/usGeography.ts and src/data/migrations.ts (GEOMETRY) and should only change with care. See README.md ('Editing all text').",
   "site": {
     "pageTitle": "Westward Expansion — Growth, Opportunity, and the Costs",
     "pageDescription": "The United States expanded westward, creating opportunities for some while taking land and political power from others.",
@@ -96,7 +96,7 @@
       "title": "Acquiring the Continent",
       "lead": "Between 1803 and 1853, the United States acquired control over a vast amount of territory in North America. The Louisiana Purchase from France nearly doubled the country's claimed size. The Lewis and Clark expedition then traveled west to the Pacific, Texas joined the Union, and a treaty with Britain settled the competing U.S. and British claims to Oregon. Finally, war with Mexico brought California and much of the Southwest under American control.",
       "body": "These acquisitions gave the United States more land, resources, and influence. However, the territory was not unoccupied. Native nations and Mexican communities had lived there long before the United States claimed it, and the transfer of political control did not mean that these people simply disappeared. Each new territory also brought the question of slavery back into national politics, where it became an increasingly difficult issue to settle.",
-      "interactiveHint": "Move the slider to follow the expansion of U.S. territorial claims over time."
+      "interactiveHint": "The expansion of U.S. territory over time"
     },
     "movement": {
       "eyebrow": "Chapter Three",
@@ -104,7 +104,7 @@
       "title": "The Movement West",
       "lead": "Claiming territory on a map and actually settling it are two rather different things. Thousands of people traveled west along routes such as the Oregon and California Trails, while traders used the Santa Fe Trail to reach markets in New Mexico. Some hoped to find farmland or establish businesses; others traveled to California after gold was discovered there in 1848. These journeys often took months, and were by no means easy.",
       "body": "As more settlers arrived, farms, towns, forts, and trading posts began to spread across the region. However, these routes did not pass through uninhabited land. Many crossed Native homelands and followed paths that Indigenous people had used for generations. Settlement therefore changed the landscape, but it also placed increasing pressure on the communities that were already there.",
-      "interactiveHint": "Select a trail to see where it went, who traveled it, and what they hoped to find.",
+      "interactiveHint": "The Trails West",
       "caption": "The land settlers hoped to claim was already home to other communities."
     },
     "humanCost": {
@@ -113,7 +113,7 @@
       "title": "The Human Cost of Expansion",
       "lead": "The West was not empty land waiting to be settled. It was home to many distinct Native nations, including the Cherokee, Choctaw, Chickasaw, Muscogee, Seminole, Lakota, and Cheyenne. These nations had their own governments, laws, economies, and relationships with the land, many of which had existed long before the United States began expanding westward.",
       "body": "In 1830, the Indian Removal Act gave the federal government the authority to pursue the forced relocation of Native nations in the Southeast. The Cherokee challenged Georgia's actions in court and won a Supreme Court ruling in 1832. However, the ruling was not meaningfully enforced, and removal continued. In 1838–39, federal troops forced roughly 16,000 Cherokee people west. Thousands died during the journey or in the camps. This was not the end of Native history, nor was it the end of federal efforts to take Native land. Native nations survived, rebuilt their communities, and continue to govern themselves today.",
-      "interactiveHint": "Follow the map to see how removal policies affected Native homelands."
+      "interactiveHint": "Homelands and Forced Removal"
     },
     "slavery": {
       "eyebrow": "Chapter Five",
@@ -121,7 +121,7 @@
       "title": "Expansion and the Question of Slavery",
       "lead": "Every new territory brought with it a question that the United States had repeatedly failed to settle: would slavery be legal there? The answer mattered not only to the people living in those territories, but also to the balance of power in the Senate. As the country continued to expand, this disagreement became increasingly difficult to contain.",
       "body": "The Missouri Compromise of 1820 admitted Missouri as a slave state and Maine as a free state, while also drawing a line across the Louisiana Purchase to limit the expansion of slavery. The Compromise of 1850 admitted California as a free state, but included a stricter Fugitive Slave Act. Then, in 1854, the Kansas–Nebraska Act replaced the earlier boundary with popular sovereignty, allowing settlers to vote on the issue themselves. The result was violence in Kansas. What had once been treated as a political disagreement was becoming a much larger conflict, one that compromise was increasingly unable to resolve.",
-      "interactiveHint": "Follow the compromises and legislation to see how the debate over slavery changed."
+      "interactiveHint": "The Compromises over Slavery"
     },
     "continental": {
       "eyebrow": "Chapter Six",
@@ -134,6 +134,8 @@
   },
   "expansionMap": {
     "mapAriaTemplate": "Map of United States territorial growth as of {year}: {title}",
+    "cartoucheTitle": "Territorial Growth",
+    "cartoucheSubtitle": "of the United States, 1803–1853",
     "contextLabels": {
       "mexico": "MEXICO",
       "britishNorthAmerica": "BRITISH NORTH AMERICA",
@@ -149,7 +151,6 @@
     },
     "sliderGroupLabel": "Expansion year slider",
     "sliderAriaLabel": "Scrub through the years",
-    "sliderHint": "Drag the slider or use the arrow keys",
     "valueTextTemplate": "{year}: {title}",
     "milestonesGroupLabel": "Acquisition milestones",
     "legendGroupLabel": "Map legend",
@@ -367,8 +368,7 @@
       "nextEvent": "Next event",
       "scrubberGroupLabel": "Timeline scrubber",
       "scrubberAriaLabel": "Scrub through the years",
-      "sliderHint": "Drag the slider or use the arrow keys",
-      "milestonesGroupLabel": "Milestones",
+        "milestonesGroupLabel": "Milestones",
       "valueTextTemplate": "{year}: {title}"
     },
     "events": [
@@ -421,7 +421,7 @@
   },
   "sources": {
     "eyebrow": "Sources & Credits",
-    "heading": "The sources behind this presentation.",
+    "heading": "Sources: ",
     "items": [
       {
         "name": "National Archives",
@@ -445,14 +445,6 @@
       }
     ]
   },
-  "closing": {
-    "eyebrow": "A final question",
-    "heading": "Who gained from expansion — and who paid the price?",
-    "body": "Westward expansion helped shape the United States that exists today. It brought new land, trade, and connections between distant parts of the country, but it also involved forced removal, the loss of Native homelands, and growing political conflict. These outcomes are not separate histories; they are part of the same process. To understand how the country grew, it is necessary to consider both what expansion made possible and what it cost.",
-    "ctaLabel": "Explore the map again",
-    "ctaHref": "#acquiring",
-    "note": "Westward Expansion · 1803–1890"
-  },
   "ornaments": {
     "compassNorth": "N"
   },
@@ -461,7 +453,6 @@
     "vision": "John Gast's American Progress: a robed woman carrying a schoolbook crosses the continent above settlers, trains, and a covered wagon, while Native peoples and buffalo recede into darkness at left",
     "movement": "William Henry Jackson's watercolor of emigrant wagon trains spread across the South Platte plains, with a tipi and riders in the foreground",
     "railroad": "Two locomotives meet head-on as crowds stand on the cars and wagon trains and riders on horseback look on",
-    "closing": "A mountain lake beneath a high summit",
     "handcart": "Emigrant families pull handcarts loaded with their belongings up a dirt trail",
     "trailOfTears": "A painting of Cherokee families on horseback and in wagons being forced west during the removal of 1838 to 1839"
   },

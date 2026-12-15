@@ -210,7 +210,6 @@ export default function Timeline({
 
           <div className="flex justify-between font-sans text-sm text-paper/40" aria-hidden="true">
             <span>{timelineStart}</span>
-            <span className="hidden sm:inline">{content.capstone.ui.sliderHint}</span>
             <span>{timelineEnd}</span>
           </div>
 

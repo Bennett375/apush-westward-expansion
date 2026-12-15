@@ -67,7 +67,7 @@ src/
 │   ├── politics/PoliticalTimeline.tsx← Ch.5 compromises + balance meter + 36°30′ diagram
 │   ├── timeline/Timeline.tsx         ← reusable scrubber (Ch.6 capstone)
 │   ├── sections/                     ← Vision / Acquiring / Movement / HumanCost /
-│   │                                   SlaverySection / Continental / Sources / Closing
+│   │                                   SlaverySection / Continental / Sources
 │   ├── navigation/ · layout/ · ui/   ← nav, footer, headings & SVG ornaments
 ├── layouts/BaseLayout.astro
 ├── public/images/          ← supplied historical images (optimized)
@@ -108,7 +108,7 @@ shows it:
 | `displacement` | Chapter 4 steps and map labels |
 | `slavery` | Chapter 5 compromises, balance meter labels, 36°30′ diagram text |
 | `capstone` | Chapter 6 heading, footnote, and `events[]` |
-| `sources` / `closing` / `imageryAlt` / `ornaments` | Credits, coda, image alt text, compass letter |
+| `sources` / `imageryAlt` / `ornaments` | Credits, image alt text, compass letter |
 
 Rules of thumb: edit the *values*, keep the *keys*; templates contain
 `{placeholders}` (e.g. `"{year}: {title}"`) — leave those intact or the

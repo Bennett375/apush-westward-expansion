@@ -37,7 +37,7 @@ export default function ExpansionMap() {
   return (
     <div>
       {/* Map */}
-      <div className="border-y border-paper/20 py-4">
+      <div className="border-y border-paper/25 bg-[#1E1912] px-3 py-4 sm:px-5">
         <svg
           viewBox={`0 0 ${MAP_W} ${MAP_H}`}
           className="h-auto w-full"
@@ -62,8 +62,8 @@ export default function ExpansionMap() {
           ))}
 
           {/* neighboring-context labels (faint, always present) */}
-          <text x={xy([-108, 27.2])[0]} y={xy([-108, 27.2])[1]} textAnchor="middle" fill="rgba(239,231,211,0.35)" fontSize="17" letterSpacing="5" fontFamily="IBM Plex Mono, monospace">{ui.contextLabels.mexico}</text>
-          <text x={xy([-104, 50.6])[0]} y={xy([-104, 50.6])[1]} textAnchor="middle" fill="rgba(239,231,211,0.35)" fontSize="15" letterSpacing="5" fontFamily="IBM Plex Mono, monospace">{ui.contextLabels.britishNorthAmerica}</text>
+          <text x={xy([-108, 27.2])[0]} y={xy([-108, 27.2])[1]} textAnchor="middle" fill="rgba(239,231,211,0.35)" fontSize="17" letterSpacing="5" fontFamily="Newsreader, Georgia, serif">{ui.contextLabels.mexico}</text>
+          <text x={xy([-104, 50.6])[0]} y={xy([-104, 50.6])[1]} textAnchor="middle" fill="rgba(239,231,211,0.35)" fontSize="15" letterSpacing="5" fontFamily="Newsreader, Georgia, serif">{ui.contextLabels.britishNorthAmerica}</text>
 
           {/* national outline */}
           <path d={CONUS_PATH} fill="#221E18" stroke="rgba(239,231,211,0.45)" strokeWidth="1.5" />
@@ -97,7 +97,7 @@ export default function ExpansionMap() {
               fill="#F2E9D8"
               fontSize="15"
               letterSpacing="2.5"
-              fontFamily="IBM Plex Mono, monospace"
+              fontFamily="Newsreader, Georgia, serif"
               opacity={selected.regionId === region.id ? 1 : 0.72}
               style={{ paintOrder: "stroke", stroke: "rgba(19,17,16,0.75)", strokeWidth: 3.5 }}
             >
@@ -117,17 +117,40 @@ export default function ExpansionMap() {
               <text
                 x={xy([-110.5, 28.8])[0]} y={xy([-110.5, 28.8])[1]}
                 textAnchor="middle" fill="#DEA964" fontSize="15" letterSpacing="2.5"
-                fontFamily="IBM Plex Mono, monospace"
+                fontFamily="Newsreader, Georgia, serif"
               >
                 {ui.regionLabels.gadsden}
               </text>
             </g>
           )}
 
+          {/* neatline frames */}
+          <rect x="8" y="8" width={MAP_W - 16} height={MAP_H - 16} fill="none" stroke="rgba(239,231,211,0.4)" strokeWidth="1.5" />
+          <rect x="15" y="15" width={MAP_W - 30} height={MAP_H - 30} fill="none" stroke="rgba(239,231,211,0.18)" />
+
+          {/* longitude / latitude edge ticks */}
+          {[-120, -105, -90, -75].map((lon) => (
+            <text key={lon} x={xy([lon, 24])[0]} y={MAP_H - 20} textAnchor="middle" fill="rgba(239,231,211,0.4)" fontSize="13" fontFamily="Newsreader, Georgia, serif">
+              {Math.abs(lon)}°W
+            </text>
+          ))}
+          {[50, 40, 30].map((lat) => (
+            <text key={lat} x={22} y={xy([-124, lat])[1] + 4} fill="rgba(239,231,211,0.4)" fontSize="13" fontFamily="Newsreader, Georgia, serif">
+              {lat}°N
+            </text>
+          ))}
+
+          {/* cartouche */}
+          <g>
+            <rect x="26" y="26" width="320" height="68" fill="rgba(23,20,16,0.85)" stroke="rgba(239,231,211,0.35)" />
+            <text x="46" y="60" fill="#EFE7D3" fontSize="28" fontFamily="Newsreader, Georgia, serif">{ui.cartoucheTitle}</text>
+            <text x="47" y="82" fill="rgba(239,231,211,0.65)" fontSize="16" fontStyle="italic" fontFamily="Newsreader, Georgia, serif">{ui.cartoucheSubtitle}</text>
+          </g>
+
           {/* north arrow */}
           <g transform={`translate(${MAP_W - 46} 34)`} stroke="rgba(239,231,211,0.6)" fill="none">
             <path d="M0 18 L0 -6 M-5 2 L0 -8 L5 2" strokeWidth="1.5" />
-            <text y="-14" textAnchor="middle" fill="rgba(239,231,211,0.6)" stroke="none" fontSize="13" fontFamily="IBM Plex Mono, monospace">{ui.contextLabels.north}</text>
+            <text y="-14" textAnchor="middle" fill="rgba(239,231,211,0.6)" stroke="none" fontSize="13" fontFamily="Newsreader, Georgia, serif">{ui.contextLabels.north}</text>
           </g>
         </svg>
       </div>
@@ -186,7 +209,6 @@ export default function ExpansionMap() {
           </div>
           <div className="flex justify-between font-sans text-sm text-paper/40" aria-hidden="true">
             <span>{expansionStart}</span>
-            <span className="hidden sm:inline">{ui.sliderHint}</span>
             <span>{expansionEnd}</span>
           </div>
 

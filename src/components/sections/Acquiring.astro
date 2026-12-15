@@ -15,16 +15,15 @@ const copy = narrative.acquiring;
       <span id="acquiring-heading">{copy.title}</span>
     </SectionHeading>
 
-    <div class="mt-10 grid gap-8 lg:grid-cols-2">
-      <p class="font-display text-xl font-light leading-relaxed text-paper/90 sm:text-[1.35rem]">
+    <div class="mt-10 max-w-3xl">
+      <p class="font-display text-xl leading-relaxed text-paper/90 sm:text-2xl">
         {copy.lead}
       </p>
-      <p class="leading-relaxed text-paper/65 lg:pt-2">{copy.body}</p>
+      <p class="mt-5 leading-relaxed text-paper/65">{copy.body}</p>
+      <h3 class="mt-8 font-display text-2xl text-copperlight">{copy.interactiveHint}</h3>
     </div>
 
-    <p class="mt-10 font-display text-xl italic text-copperlight">{copy.interactiveHint}</p>
-
-    <div class="mt-5">
+    <div class="mt-10">
       <ExpansionMap client:load />
     </div>
   </div>
