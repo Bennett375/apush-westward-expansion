@@ -12,11 +12,17 @@ export interface Imagery {
   visionAlt: string;
   movement: string;
   movementAlt: string;
+  handcart: string;
+  handcartAlt: string;
+  trailOfTears: string;
+  trailOfTearsAlt: string;
   railroad: string;
   railroadAlt: string;
   closing: string;
   closingAlt: string;
 }
+
+const base = import.meta.env.BASE_URL;
 
 export const presentation = {
   pageTitle: content.site.pageTitle,
@@ -44,23 +50,28 @@ export const presentation = {
 };
 
 /**
- * Imagery — Unsplash stock landscape photography (freely usable, atmospheric
- * placeholders, never presented as archival images). Alt texts are copy and
- * live in content.json under `imageryAlt`.
+ * Imagery — supplied historical images in public/images/ (optimized copies),
+ * plus the closing Unsplash landscape. Alt texts and captions are copy and
+ * live in content.json (`imageryAlt`, `imageryCaptions`). Paths are prefixed
+ * with Astro's BASE_URL so they resolve under a GitHub Pages subpath.
  */
 export const imagery: Imagery = {
-  hero: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=2400&auto=format&fit=crop",
+  hero: `${base}images/emigrants-print.jpg`,
   heroAlt: content.imageryAlt.hero,
-  vision:
-    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1600&auto=format&fit=crop",
+  vision: `${base}images/american-progress.jpg`,
   visionAlt: content.imageryAlt.vision,
-  movement:
-    "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1800&auto=format&fit=crop",
+  movement: `${base}images/south-platte-jackson.jpg`,
   movementAlt: content.imageryAlt.movement,
-  railroad:
-    "https://images.unsplash.com/photo-1474487548417-781cb71495f3?q=80&w=2000&auto=format&fit=crop",
+  handcart: `${base}images/handcart-pioneers.jpg`,
+  handcartAlt: content.imageryAlt.handcart,
+  trailOfTears: `${base}images/trail-of-tears.jpg`,
+  trailOfTearsAlt: content.imageryAlt.trailOfTears,
+  railroad: `${base}images/promontory-meeting.jpg`,
   railroadAlt: content.imageryAlt.railroad,
   closing:
     "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2000&auto=format&fit=crop",
   closingAlt: content.imageryAlt.closing,
 };
+
+/** Plate captions for the supplied images (from content.json). */
+export const plateCaptions = content.imageryCaptions;

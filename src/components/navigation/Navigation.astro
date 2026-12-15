@@ -18,7 +18,7 @@ import { content } from "../../data/content";
       <span class="font-display text-2xl font-light tracking-tight text-paper">
         {presentation.wordmark}
       </span>
-      <span class="hidden font-mono text-[10px] uppercase tracking-widest2 text-paper/50 lg:inline">
+      <span class="hidden font-sans text-sm text-paper/50 lg:inline">
         {presentation.wordmarkSuffix}
       </span>
     </a>
@@ -28,7 +28,7 @@ import { content } from "../../data/content";
         presentation.navLinks.map((link) => (
           <a
             href={link.href}
-            class="font-mono text-[10px] uppercase tracking-widest2 text-paper/70 transition-colors hover:text-paper lg:text-[11px]"
+            class="font-sans text-base text-paper/70 transition-colors hover:text-paper"
           >
             {link.label}
           </a>
@@ -36,7 +36,7 @@ import { content } from "../../data/content";
       }
       <a
         href={presentation.primaryCta.href}
-        class="border border-copper/80 px-5 py-2.5 font-mono text-[11px] uppercase tracking-widest2 text-copperlight transition-colors hover:bg-copper hover:text-ink"
+        class="border border-copper/80 px-5 py-2.5 font-sans text-base font-medium text-copperlight transition-colors hover:bg-copper hover:text-ink"
       >
         {presentation.primaryCta.label}
       </a>
@@ -65,7 +65,7 @@ import { content } from "../../data/content";
         presentation.navLinks.map((link) => (
           <a
             href={link.href}
-            class="font-mono text-xs uppercase tracking-widest2 text-paper/80"
+            class="font-sans text-base text-paper/80"
           >
             {link.label}
           </a>
@@ -73,7 +73,7 @@ import { content } from "../../data/content";
       }
       <a
         href={presentation.primaryCta.href}
-        class="mt-2 w-fit border border-copper px-5 py-2.5 font-mono text-[11px] uppercase tracking-widest2 text-copperlight"
+        class="mt-2 w-fit border border-copper px-5 py-2.5 font-sans text-base font-medium text-copperlight"
       >
         {presentation.primaryCta.label}
       </a>

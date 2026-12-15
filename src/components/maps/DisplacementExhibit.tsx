@@ -166,7 +166,7 @@ export default function DisplacementExhibit() {
       <div className="mt-8 border border-ink/20 bg-paper p-6 sm:p-8" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.article key={step.id} {...detailMotion}>
-            <p className="font-mono text-[10px] uppercase tracking-widest2 text-rust">
+            <p className="font-display text-lg italic text-rust">
               {ui.stepPrefix} {step.index} — {step.title}
             </p>
             <p className="mt-3 max-w-3xl leading-relaxed text-ink/85">{step.body}</p>

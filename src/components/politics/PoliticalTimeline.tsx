@@ -75,7 +75,7 @@ export default function PoliticalTimeline() {
 
           {/* Balance meter */}
           <div className="mt-7 border-t border-paper/10 pt-5">
-            <p className="font-mono text-[10px] uppercase tracking-widest2 text-paper/45">
+            <p className="font-sans text-sm text-paper/50">
               {ui.balanceHeading}
             </p>
             <div className="mt-3 grid grid-cols-3 gap-1.5" aria-hidden="true">
@@ -94,7 +94,7 @@ export default function PoliticalTimeline() {
                 />
               ))}
             </div>
-            <p className="mt-2.5 font-mono text-[11px] uppercase tracking-wider text-copperlight">
+            <p className="mt-2.5 font-display text-lg italic text-copperlight">
               {active.balanceLabel}
             </p>
           </div>
@@ -102,7 +102,7 @@ export default function PoliticalTimeline() {
 
         {/* Schematic: Louisiana Purchase & the 36°30′ line */}
         <div className="mt-6 border border-paper/15 bg-coal/60 p-5 sm:p-6">
-          <p className="font-mono text-[10px] uppercase tracking-widest2 text-paper/45">
+          <p className="font-display text-xl italic text-paper/75">
             {ui.diagramTitle}
           </p>
           <svg viewBox="0 0 520 250" className="mt-4 h-auto w-full" role="img"

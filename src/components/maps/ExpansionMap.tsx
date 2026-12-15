@@ -37,7 +37,7 @@ export default function ExpansionMap() {
   return (
     <div>
       {/* Map */}
-      <div className="border border-paper/15 bg-coal/70 p-3 sm:p-5">
+      <div className="border-y border-paper/20 py-4">
         <svg
           viewBox={`0 0 ${MAP_W} ${MAP_H}`}
           className="h-auto w-full"
@@ -184,7 +184,7 @@ export default function ExpansionMap() {
               })}
             />
           </div>
-          <div className="flex justify-between font-mono text-[10px] uppercase tracking-widest2 text-paper/40" aria-hidden="true">
+          <div className="flex justify-between font-sans text-sm text-paper/40" aria-hidden="true">
             <span>{expansionStart}</span>
             <span className="hidden sm:inline">{ui.sliderHint}</span>
             <span>{expansionEnd}</span>
@@ -199,10 +199,10 @@ export default function ExpansionMap() {
                     type="button"
                     onClick={() => setYear(event.year)}
                     aria-current={active ? "true" : undefined}
-                    className={`border px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                    className={`px-1 py-1.5 font-sans text-base transition-colors ${
                       active
-                        ? "border-copper bg-copper/15 text-copperlight"
-                        : "border-paper/25 text-paper/65 hover:border-paper/50 hover:text-paper"
+                        ? "text-copperlight underline decoration-copper decoration-2 underline-offset-8"
+                        : "text-paper/60 hover:text-paper"
                     }`}
                   >
                     {event.shortTitle}
@@ -216,7 +216,7 @@ export default function ExpansionMap() {
             {TERRITORY_REGIONS.filter((r) => r.id !== "original").map((region) => (
               <li key={region.id} className="flex items-center gap-3">
                 <span className="h-3 w-3 shrink-0 border border-paper/30" style={{ backgroundColor: region.fill }} aria-hidden="true" />
-                <span className={`font-mono text-[11px] uppercase tracking-wider ${region.fromYear <= year ? "text-paper/80" : "text-paper/35"}`}>
+                <span className={`font-sans text-base ${region.fromYear <= year ? "text-paper/80" : "text-paper/35"}`}>
                   {regionLabel(region.id)}
                 </span>
               </li>

@@ -70,6 +70,8 @@ src/
 │   │                                   SlaverySection / Continental / Sources / Closing
 │   ├── navigation/ · layout/ · ui/   ← nav, footer, headings & SVG ornaments
 ├── layouts/BaseLayout.astro
+├── public/images/          ← supplied historical images (optimized)
+
 ├── pages/index.astro                 ← chapter assembly
 └── styles/global.css
 ```
@@ -116,7 +118,7 @@ structure shared with the maps — change text freely, touch them carefully.
 The only things that stay in code are deliberately non-textual: map geometry
 and colors (`components/maps/usGeography.ts`, trail coordinates in
 `data/migrations.ts`), image URLs (`data/presentation.ts`), and layout
-classes (`tailwind.config.mjs` — palette: ink/paper/copper; Fraunces serif,
+classes (`tailwind.config.mjs` — palette: ink/paper/copper; Newsreader serif,
 Inter sans, IBM Plex Mono).
 
 ## GitHub Pages deployment

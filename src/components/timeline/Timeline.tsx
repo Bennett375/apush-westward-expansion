@@ -97,7 +97,7 @@ export default function Timeline({
                   {[selected.period, selected.category].map((chip) => (
                     <span
                       key={chip}
-                      className="border border-paper/25 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest2 text-paper/75"
+                      className="font-display text-base italic text-paper/70"
                     >
                       {chip}
                     </span>
@@ -112,10 +112,10 @@ export default function Timeline({
             <AnimatePresence mode="wait" initial={false}>
               <motion.article key={selected.id} {...detailMotion}>
                 <div className="flex items-baseline justify-between gap-4">
-                  <p className="font-mono text-[11px] tracking-widest2 text-copperlight">
+                  <p className="font-sans text-sm text-copperlight">
                     {String(selectedIndex + 1).padStart(2, "0")} / {String(timelineEvents.length).padStart(2, "0")}
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-widest2 text-paper/50">
+                  <p className="font-sans text-sm text-paper/50">
                     {selected.region}
                   </p>
                 </div>
@@ -132,7 +132,7 @@ export default function Timeline({
               <button
                 type="button"
                 onClick={() => selectIndex(selectedIndex - 1)}
-                className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest2 text-paper/75 transition-colors hover:text-paper"
+                className="group inline-flex items-center gap-2 font-sans text-base text-paper/75 transition-colors hover:text-paper"
               >
                 <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">←</span>
                 {content.capstone.ui.previous}
@@ -140,7 +140,7 @@ export default function Timeline({
               <button
                 type="button"
                 onClick={() => selectIndex(selectedIndex + 1)}
-                className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest2 text-copperlight transition-colors hover:text-paper"
+                className="group inline-flex items-center gap-2 font-sans text-base text-copperlight transition-colors hover:text-paper"
               >
                 {content.capstone.ui.nextEvent}
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
@@ -208,7 +208,7 @@ export default function Timeline({
             />
           </div>
 
-          <div className="flex justify-between font-mono text-[10px] uppercase tracking-widest2 text-paper/40" aria-hidden="true">
+          <div className="flex justify-between font-sans text-sm text-paper/40" aria-hidden="true">
             <span>{timelineStart}</span>
             <span className="hidden sm:inline">{content.capstone.ui.sliderHint}</span>
             <span>{timelineEnd}</span>
@@ -224,10 +224,10 @@ export default function Timeline({
                     type="button"
                     onClick={() => setYear(event.year)}
                     aria-current={active ? "true" : undefined}
-                    className={`border px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                    className={`px-3 py-1.5 font-sans text-sm transition-colors ${
                       active
-                        ? "border-copper bg-copper/15 text-copperlight"
-                        : "border-paper/20 text-paper/65 hover:border-paper/50 hover:text-paper"
+                        ? "text-copperlight underline decoration-copper decoration-2 underline-offset-4"
+                        : "text-paper/60 hover:text-paper"
                     }`}
                   >
                     <span className="mr-2 text-paper/50">{event.year}</span>

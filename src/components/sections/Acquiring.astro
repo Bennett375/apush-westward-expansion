@@ -22,10 +22,7 @@ const copy = narrative.acquiring;
       <p class="leading-relaxed text-paper/65 lg:pt-2">{copy.body}</p>
     </div>
 
-    <p class="mt-10 flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest2 text-copperlight">
-      <span class="inline-block h-px w-8 bg-copper" aria-hidden="true"></span>
-      {copy.interactiveHint}
-    </p>
+    <p class="mt-10 font-display text-xl italic text-copperlight">{copy.interactiveHint}</p>
 
     <div class="mt-5">
       <ExpansionMap client:load />

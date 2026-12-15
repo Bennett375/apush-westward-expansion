@@ -34,10 +34,10 @@ export default function MigrationRoutes() {
               type="button"
               onClick={() => setSelectedId(route.id)}
               aria-pressed={active}
-              className={`border px-4 py-2.5 font-mono text-[11px] uppercase tracking-widest2 transition-colors ${
+              className={`px-3 py-2 font-sans text-base transition-colors ${
                 active
-                  ? "border-rust bg-rust/10 text-rust"
-                  : "border-ink/30 text-ink/65 hover:border-ink/60 hover:text-ink"
+                  ? "text-rust underline decoration-rust/70 decoration-2 underline-offset-8"
+                  : "text-ink/60 hover:text-ink"
               }`}
             >
               {route.name}
@@ -123,7 +123,7 @@ export default function MigrationRoutes() {
         <div aria-live="polite" className="min-w-0">
           <AnimatePresence mode="wait" initial={false}>
             <motion.article key={selected.id} {...detailMotion}>
-              <p className="font-mono text-[10px] uppercase tracking-widest2 text-rust">
+              <p className="font-display text-lg italic text-rust">
                 {selected.fromLabel} → {selected.toLabel}
               </p>
               <h3 className="mt-3 font-display text-3xl font-light leading-tight text-ink sm:text-4xl">
@@ -131,15 +131,15 @@ export default function MigrationRoutes() {
               </h3>
               <dl className="mt-7 space-y-5">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-widest2 text-ink/50">{ui.panelLabels.who}</dt>
+                  <dt className="font-sans text-sm font-medium text-ink/55">{ui.panelLabels.who}</dt>
                   <dd className="mt-1.5 leading-relaxed text-ink/80">{selected.who}</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-widest2 text-ink/50">{ui.panelLabels.why}</dt>
+                  <dt className="font-sans text-sm font-medium text-ink/55">{ui.panelLabels.why}</dt>
                   <dd className="mt-1.5 leading-relaxed text-ink/80">{selected.why}</dd>
                 </div>
                 <div className="border-l-2 border-rust pl-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-widest2 text-rust">{ui.panelLabels.transformed}</dt>
+                  <dt className="font-sans text-sm font-medium text-rust">{ui.panelLabels.transformed}</dt>
                   <dd className="mt-1.5 font-display text-[15px] italic leading-relaxed text-ink/75">
                     {selected.transformation}
                   </dd>

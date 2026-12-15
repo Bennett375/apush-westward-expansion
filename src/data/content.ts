@@ -217,6 +217,14 @@ export interface Content {
     movement: string;
     railroad: string;
     closing: string;
+    handcart: string;
+    trailOfTears: string;
+  };
+  imageryCaptions: {
+    americanProgress: string;
+    southPlatte: string;
+    trailOfTears: string;
+    promontoryMeeting: string;
   };
 }
 

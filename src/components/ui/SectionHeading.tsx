@@ -35,15 +35,14 @@ export default function SectionHeading({
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
     >
       <p
-        className={`flex items-center gap-4 font-mono text-[11px] uppercase tracking-widest2 ${
+        className={`font-display text-xl italic leading-snug ${
           isLight ? "text-rust" : "text-copperlight"
         }`}
       >
-        <span className={`h-px w-10 ${isLight ? "bg-rust/60" : "bg-copper/70"}`} aria-hidden />
         {eyebrow}
       </p>
       <Tag
-        className={`mt-5 font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-light leading-[1.04] tracking-tight text-balance ${
+        className={`mt-3 font-display text-[clamp(2.15rem,4.4vw,3.5rem)] font-normal leading-[1.08] tracking-tight text-balance ${
           isLight ? "text-ink" : "text-paper"
         }`}
       >

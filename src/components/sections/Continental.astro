@@ -2,44 +2,44 @@
 import SectionHeading from "../ui/SectionHeading";
 import Timeline from "../timeline/Timeline";
 import { narrative } from "../../data/narrative";
-import { imagery } from "../../data/presentation";
+import { imagery, plateCaptions } from "../../data/presentation";
 
 const copy = narrative.continental;
 ---
 
-<section id="continental" aria-labelledby="continental-heading" class="relative bg-ink">
-  {/* Railroad banner */}
-  <div class="relative overflow-hidden">
-    <img
-      src={imagery.railroad}
-      alt={imagery.railroadAlt}
-      loading="lazy"
-      decoding="async"
-      class="h-[36vh] min-h-64 w-full object-cover sm:h-[44vh]"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink" aria-hidden="true"></div>
-    <p class="absolute bottom-5 right-5 font-mono text-[10px] uppercase tracking-widest2 text-paper/70 sm:right-8 lg:right-12">
-      {copy.bannerCaption}
-    </p>
-  </div>
+{/* Chapter Six — reflective close: the locomotives-meet plate framed like an
+    exhibit print, then narrative and the capstone chronology. */}
+<section id="continental" aria-labelledby="continental-heading" class="relative bg-ink pt-24 sm:pt-32">
+  <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
+    <figure class="mx-auto max-w-3xl">
+      <div class="border border-paper/25 bg-coal p-2.5">
+        <img
+          src={imagery.railroad}
+          alt={imagery.railroadAlt}
+          loading="lazy"
+          decoding="async"
+          class="aspect-[3/2] w-full object-cover"
+        />
+      </div>
+      <figcaption class="mt-4 text-center">
+        <span class="block font-display text-lg italic leading-relaxed text-paper/85">{copy.bannerCaption}</span>
+        <span class="mt-1 block text-sm text-paper/45">{plateCaptions.promontoryMeeting}</span>
+      </figcaption>
+    </figure>
 
-  <div class="grain pointer-events-none absolute inset-0 opacity-[0.04]" aria-hidden="true"></div>
-
-  <div class="relative mx-auto max-w-shell px-5 pb-4 pt-20 sm:px-8 sm:pt-28 lg:px-12">
-    <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} client:load>
-      <span id="continental-heading">{copy.title}</span>
-    </SectionHeading>
-
-    <div class="mt-10 grid gap-8 lg:grid-cols-2">
-      <p class="font-display text-xl font-light leading-relaxed text-paper/90 sm:text-[1.35rem]">
+    <div class="mx-auto mt-20 max-w-3xl sm:mt-24">
+      <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} client:load>
+        <span id="continental-heading">{copy.title}</span>
+      </SectionHeading>
+      <p class="mt-8 font-display text-xl leading-relaxed text-paper/90 sm:text-2xl">
         {copy.lead}
       </p>
-      <p class="leading-relaxed text-paper/65 lg:pt-2">{copy.body}</p>
+      <p class="mt-5 leading-relaxed text-paper/65">{copy.body}</p>
     </div>
   </div>
 
-  {/* Capstone chronology — reusable Timeline island, now 1862–1890 */}
-  <div class="border-t border-paper/10">
+  {/* Capstone chronology — reusable Timeline island, 1862–1890 */}
+  <div class="mt-16 border-t border-paper/10">
     {/* Heading/labels default from content.json `capstone.*` */}
     <Timeline client:load id="capstone-timeline" padClass="py-16 sm:py-20" />
   </div>

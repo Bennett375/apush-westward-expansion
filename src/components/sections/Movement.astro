@@ -2,47 +2,57 @@
 import SectionHeading from "../ui/SectionHeading";
 import MigrationRoutes from "../maps/MigrationRoutes";
 import { narrative } from "../../data/narrative";
-import { imagery } from "../../data/presentation";
+import { imagery, plateCaptions } from "../../data/presentation";
 
 const copy = narrative.movement;
 ---
 
+{/* Chapter Three — a travel account: handcart plate beside the text, Jackson's
+    South Platte panorama as a full-width band above the route map. */}
 <section id="movement" aria-labelledby="movement-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-32">
-  <div class="grain pointer-events-none absolute inset-0 opacity-[0.045]" aria-hidden="true"></div>
-
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
-    <div class="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-      <div>
+    <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
         <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
           <span id="movement-heading">{copy.title}</span>
         </SectionHeading>
-        <p class="mt-8 font-display text-xl font-light leading-relaxed text-ink/90 sm:text-2xl">
+        <p class="mt-8 font-display text-xl leading-relaxed text-ink/90 sm:text-2xl">
           {copy.lead}
         </p>
         <p class="mt-5 max-w-xl leading-relaxed text-ink/70">{copy.body}</p>
-        <p class="mt-8 flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest2 text-rust">
-          <span class="inline-block h-px w-8 bg-rust" aria-hidden="true"></span>
-          {copy.interactiveHint}
-        </p>
+        <p class="mt-8 font-display text-xl italic text-rust">{copy.interactiveHint}</p>
       </div>
 
-      <figure>
-        <div class="border border-ink/20 bg-cream p-2.5">
+      <figure class="lg:col-span-5 lg:col-start-8 lg:mt-28">
+        <div class="border border-ink/25 bg-cream p-2">
           <img
-            src={imagery.movement}
-            alt={imagery.movementAlt}
+            src={imagery.handcart}
+            alt={imagery.handcartAlt}
             loading="lazy"
             decoding="async"
             class="aspect-[16/10] w-full object-cover"
           />
         </div>
-        <figcaption class="mt-3 font-mono text-[10px] uppercase tracking-widest2 text-ink/50">
+        <figcaption class="mt-3 font-display text-base italic leading-relaxed text-ink/65">
           {copy.caption}
         </figcaption>
       </figure>
     </div>
 
-    <div class="mt-14">
+    <figure class="mt-16">
+      <img
+        src={imagery.movement}
+        alt={imagery.movementAlt}
+        loading="lazy"
+        decoding="async"
+        class="aspect-[21/9] w-full border border-ink/20 object-cover object-[center_60%]"
+      />
+      <figcaption class="mt-3 font-display text-lg italic text-ink/70">
+        {plateCaptions.southPlatte}
+      </figcaption>
+    </figure>
+
+    <div class="mt-16">
       <MigrationRoutes client:load />
     </div>
   </div>

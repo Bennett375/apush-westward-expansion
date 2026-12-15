@@ -457,10 +457,18 @@
     "compassNorth": "N"
   },
   "imageryAlt": {
-    "hero": "A mountain valley at dawn, with sunlight falling across distant ridges",
-    "vision": "Rolling hills fading into the morning mist",
-    "movement": "An open field beneath a wide evening sky",
-    "railroad": "Railroad tracks stretching toward the horizon at dusk",
-    "closing": "A mountain lake beneath a high summit"
+    "hero": "Emigrant wagons drawn by oxen crossing a green valley toward steep mountains, while two riders watch from a bluff",
+    "vision": "John Gast's American Progress: a robed woman carrying a schoolbook crosses the continent above settlers, trains, and a covered wagon, while Native peoples and buffalo recede into darkness at left",
+    "movement": "William Henry Jackson's watercolor of emigrant wagon trains spread across the South Platte plains, with a tipi and riders in the foreground",
+    "railroad": "Two locomotives meet head-on as crowds stand on the cars and wagon trains and riders on horseback look on",
+    "closing": "A mountain lake beneath a high summit",
+    "handcart": "Emigrant families pull handcarts loaded with their belongings up a dirt trail",
+    "trailOfTears": "A painting of Cherokee families on horseback and in wagons being forced west during the removal of 1838 to 1839"
+  },
+  "imageryCaptions": {
+    "americanProgress": "John Gast, American Progress (1872): Columbia carries a schoolbook and telegraph wire westward; settlement spreads behind her, Native peoples and buffalo fall back at left.",
+    "southPlatte": "Emigrant trains crossing the South Platte plains. Watercolor signed at lower left: W. H. Jackson.",
+    "trailOfTears": "Cherokee families forced west during the removal of 1838–1839.",
+    "promontoryMeeting": "Two locomotives meet as wagon trains and riders look on. Image: Bettmann Archive, via Getty Images, as supplied for this project."
   }
 }

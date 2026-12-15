@@ -49,11 +49,11 @@ export default function Hero() {
         />
       </motion.div>
       <div
-        className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/25 to-ink"
+        className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/40 to-ink"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/20 to-transparent"
         aria-hidden="true"
       />
       {/* Topographic contour overlay (inline SVG — React island cannot render .astro) */}
@@ -91,16 +91,15 @@ export default function Hero() {
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.05 }}
-          className="mb-6 flex items-center gap-4 font-mono text-[11px] uppercase tracking-widest2 text-copperlight"
+          className="mb-6 font-display text-xl italic text-copperlight"
         >
-          <span className="h-px w-10 bg-copper" aria-hidden="true" />
           {presentation.heroEyebrow}
         </motion.p>
 
         <h1 className="font-display font-light leading-[0.93] tracking-tight text-paper">
           <span className="block overflow-hidden pb-1">
             <motion.span
-              className="block text-[clamp(3.6rem,11vw,9.75rem)]"
+              className="block text-[clamp(3.4rem,10vw,8.5rem)]"
               custom={0}
               variants={line}
               initial="hidden"
@@ -111,7 +110,7 @@ export default function Hero() {
           </span>
           <span className="block overflow-hidden pb-3">
             <motion.span
-              className="block text-[clamp(3.6rem,11vw,9.75rem)] italic text-sand"
+              className="block text-[clamp(3.4rem,10vw,8.5rem)] italic text-sand"
               custom={1}
               variants={line}
               initial="hidden"
@@ -145,13 +144,13 @@ export default function Hero() {
         >
           <a
             href={presentation.primaryCta.href}
-            className="bg-copper px-7 py-3.5 font-mono text-[11px] uppercase tracking-widest2 text-ink transition-colors hover:bg-copperlight"
+            className="bg-copper px-7 py-3 font-sans text-base font-medium text-ink transition-colors hover:bg-copperlight"
           >
             {presentation.primaryCta.label}
           </a>
           <a
             href={presentation.secondaryCta.href}
-            className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest2 text-paper/80 transition-colors hover:text-paper"
+            className="group inline-flex items-center gap-2 font-sans text-base text-paper/80 transition-colors hover:text-paper"
           >
             {presentation.secondaryCta.label}
             <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">↓</span>
@@ -163,36 +162,21 @@ export default function Hero() {
           className="pointer-events-none absolute bottom-40 right-8 hidden flex-col items-center gap-3 md:flex lg:right-12"
           aria-hidden="true"
         >
-          <span className="font-mono text-[10px] uppercase tracking-widest2 text-paper/50 [writing-mode:vertical-rl]">
+          <span className="font-display text-lg italic text-paper/60 [writing-mode:vertical-rl]">
             {content.hero.scrollLabel}
           </span>
           <span className="scroll-cue-line block h-12 w-px bg-paper/60" />
         </div>
 
         {/* Metadata bar */}
-        <motion.dl
+        <motion.p
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.05 }}
-          className="mt-16 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-paper/20 pt-5 md:grid-cols-4"
+          className="mt-16 border-t border-paper/20 pt-5 font-sans text-base text-paper/70"
         >
-          {content.hero.metaBarLabels.map((term, i) => {
-            const value = [
-              presentation.meta.period,
-              presentation.meta.geography,
-              presentation.meta.format,
-              presentation.meta.status,
-            ][i];
-            return (
-            <div key={term}>
-              <dt className="font-mono text-[9px] uppercase tracking-widest2 text-paper/45">
-                {term}
-              </dt>
-              <dd className="mt-1 text-sm text-paper/85">{value}</dd>
-            </div>
-            );
-          })}
-        </motion.dl>
+          {presentation.meta.period} · {presentation.meta.geography} · {presentation.meta.format}
+        </motion.p>
       </motion.div>
     </section>
   );
