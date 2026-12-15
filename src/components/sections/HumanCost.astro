@@ -1,0 +1,34 @@
+---
+import SectionHeading from "../ui/SectionHeading";
+import DisplacementExhibit from "../maps/DisplacementExhibit";
+import { narrative } from "../../data/narrative";
+
+const copy = narrative.humanCost;
+---
+
+<section id="human-cost" aria-labelledby="human-cost-heading" class="relative overflow-hidden bg-cream py-24 text-ink sm:py-32">
+  <div class="grain pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 top-0 h-px bg-ink/20" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
+    <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
+      <span id="human-cost-heading">{copy.title}</span>
+    </SectionHeading>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <p class="font-display text-xl font-light leading-relaxed text-ink/90 sm:text-[1.35rem]">
+        {copy.lead}
+      </p>
+      <p class="leading-relaxed text-ink/70 lg:pt-2">{copy.body}</p>
+    </div>
+
+    <p class="mt-10 flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest2 text-rust">
+      <span class="inline-block h-px w-8 bg-rust" aria-hidden="true"></span>
+      {copy.interactiveHint}
+    </p>
+
+    <div class="mt-5">
+      <DisplacementExhibit client:load />
+    </div>
+  </div>
+</section>

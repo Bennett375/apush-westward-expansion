@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/navigation/Navigation.astro";
+import Hero from "../components/hero/Hero";
+import Vision from "../components/sections/Vision.astro";
+import Acquiring from "../components/sections/Acquiring.astro";
+import Movement from "../components/sections/Movement.astro";
+import HumanCost from "../components/sections/HumanCost.astro";
+import SlaverySection from "../components/sections/SlaverySection.astro";
+import Continental from "../components/sections/Continental.astro";
+import Sources from "../components/sections/Sources.astro";
+import Closing from "../components/sections/Closing.astro";
+import Footer from "../components/layout/Footer.astro";
+---
+
+<BaseLayout>
+  <Navigation />
+  <main id="main">
+    {/* Title screen + thesis statement */}
+    <Hero client:load />
+
+    {/* Chapter One — The Vision of Expansion */}
+    <Vision />
+
+    {/* Chapter Two — Acquiring the Continent (ExpansionMap island inside) */}
+    <Acquiring />
+
+    {/* Chapter Three — The Movement West (MigrationRoutes island inside) */}
+    <Movement />
+
+    {/* Chapter Four — The Human Cost of Expansion (DisplacementExhibit island) */}
+    <HumanCost />
+
+    {/* Chapter Five — Expansion and the Question of Slavery */}
+    <SlaverySection />
+
+    {/* Chapter Six — A Continental Nation (capstone Timeline island inside) */}
+    <Continental />
+
+    <Sources />
+    <Closing />
+  </main>
+  <Footer />
+</BaseLayout>

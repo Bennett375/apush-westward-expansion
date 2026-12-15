@@ -1,0 +1,466 @@
+{
+  "_about": "THIS IS THE ONE FILE TO EDIT FOR ALL WEBSITE TEXT. Every heading, paragraph, label, caption, accessibility string, and button on the site lives here, grouped by the component that displays it (site, hero, chapters, expansionMap, migrations, displacement, slavery, capstone, sources, closing). Edit the words freely — keep the keys and the {placeholders} in templates intact. Numbers, ids, colors, and map coordinates are structure, not prose: trail/region coordinates live in src/components/maps/usGeography.ts and src/data/migrations.ts (GEOMETRY) and should only change with care. See README.md ('Editing all text').",
+  "site": {
+    "pageTitle": "Westward Expansion — Growth, Opportunity, and the Costs",
+    "pageDescription": "The United States expanded westward, creating opportunities for some while taking land and political power from others.",
+    "skipLink": "Skip to content",
+    "wordmark": "Westward",
+    "wordmarkSuffix": "An Interactive History",
+    "navLinks": [
+      {
+        "label": "Vision",
+        "href": "#vision"
+      },
+      {
+        "label": "Territory",
+        "href": "#acquiring"
+      },
+      {
+        "label": "Trails",
+        "href": "#movement"
+      },
+      {
+        "label": "Human Cost",
+        "href": "#human-cost"
+      },
+      {
+        "label": "Slavery",
+        "href": "#slavery"
+      },
+      {
+        "label": "Nation",
+        "href": "#continental"
+      }
+    ],
+    "primaryCta": {
+      "label": "Explore the story",
+      "href": "#vision"
+    },
+    "secondaryCta": {
+      "label": "Go to the map",
+      "href": "#acquiring"
+    },
+    "navAria": {
+      "primary": "Main",
+      "mobile": "Mobile",
+      "homeSuffix": "— home",
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu"
+    },
+    "footer": {
+      "navLabel": "Footer",
+      "tagline": "A look at how the United States expanded westward, and what that expansion meant for the people who already lived there.",
+      "sourcesLink": "Sources",
+      "builtWith": "Astro · React · Motion · Tailwind",
+      "copyrightTemplate": "© {year} {wordmark} — Bennett Lien"
+    }
+  },
+  "hero": {
+    "titleTop": "Westward",
+    "titleBottom": "Expansion",
+    "eyebrow": "An interactive history · United States · 1803 — 1890",
+    "subtitle": "Westward expansion created opportunities for many Americans, although those opportunities came at a considerable cost to others.",
+    "description": "Follow the changing borders of the country, the people who traveled west, the Native nations who were forced from their homelands, and the conflict over whether slavery would expand.",
+    "coordinates": "36.1° N — 115.1° W · The American West",
+    "sectionAriaLabel": "Introduction",
+    "scrollLabel": "Explore",
+    "metaBarLabels": [
+      "Period",
+      "Geography",
+      "Format",
+      "Status"
+    ]
+  },
+  "meta": {
+    "subject": "Westward Expansion in U.S. History",
+    "period": "1803 — 1890",
+    "format": "",
+    "status": "Six chapters · Interactive",
+    "geography": "Atlantic to the Pacific",
+    "region": "The American West"
+  },
+  "chapters": {
+    "vision": {
+      "eyebrow": "Chapter One",
+      "duration": "",
+      "title": "The Vision of Expansion",
+      "lead": "By the 1840s, many Americans had come to believe that the United States was destined to stretch across the continent. In 1845, journalist John L. O'Sullivan gave this belief a name: Manifest Destiny. The idea presented expansion as something inevitable, and, more importantly, as something justified.",
+      "body": "There were practical reasons for moving west. Land, resources, trade, and access to the Pacific all offered considerable opportunities. However, Manifest Destiny rested on another assumption: that the West was available for the United States to take. This largely disregarded the Native nations already living there, while also leaving a question that would become increasingly difficult to resolve: would slavery expand into the new territories? For some Americans, expansion meant the possibility of a new life. For others, it meant the loss of their land, rights, and ability to govern themselves.",
+      "pullLine": "Expansion created opportunities, although the costs were far from equally distributed.",
+      "captionLeft": "A promise of opportunity",
+      "captionRight": "A history of displacement"
+    },
+    "acquiring": {
+      "eyebrow": "Chapter Two",
+      "duration": "",
+      "title": "Acquiring the Continent",
+      "lead": "Between 1803 and 1853, the United States acquired control over a vast amount of territory in North America. The Louisiana Purchase from France nearly doubled the country's claimed size. The Lewis and Clark expedition then traveled west to the Pacific, Texas joined the Union, and a treaty with Britain settled the competing U.S. and British claims to Oregon. Finally, war with Mexico brought California and much of the Southwest under American control.",
+      "body": "These acquisitions gave the United States more land, resources, and influence. However, the territory was not unoccupied. Native nations and Mexican communities had lived there long before the United States claimed it, and the transfer of political control did not mean that these people simply disappeared. Each new territory also brought the question of slavery back into national politics, where it became an increasingly difficult issue to settle.",
+      "interactiveHint": "Move the slider to follow the expansion of U.S. territorial claims over time."
+    },
+    "movement": {
+      "eyebrow": "Chapter Three",
+      "duration": "",
+      "title": "The Movement West",
+      "lead": "Claiming territory on a map and actually settling it are two rather different things. Thousands of people traveled west along routes such as the Oregon and California Trails, while traders used the Santa Fe Trail to reach markets in New Mexico. Some hoped to find farmland or establish businesses; others traveled to California after gold was discovered there in 1848. These journeys often took months, and were by no means easy.",
+      "body": "As more settlers arrived, farms, towns, forts, and trading posts began to spread across the region. However, these routes did not pass through uninhabited land. Many crossed Native homelands and followed paths that Indigenous people had used for generations. Settlement therefore changed the landscape, but it also placed increasing pressure on the communities that were already there.",
+      "interactiveHint": "Select a trail to see where it went, who traveled it, and what they hoped to find.",
+      "caption": "The land settlers hoped to claim was already home to other communities."
+    },
+    "humanCost": {
+      "eyebrow": "Chapter Four",
+      "duration": "",
+      "title": "The Human Cost of Expansion",
+      "lead": "The West was not empty land waiting to be settled. It was home to many distinct Native nations, including the Cherokee, Choctaw, Chickasaw, Muscogee, Seminole, Lakota, and Cheyenne. These nations had their own governments, laws, economies, and relationships with the land, many of which had existed long before the United States began expanding westward.",
+      "body": "In 1830, the Indian Removal Act gave the federal government the authority to pursue the forced relocation of Native nations in the Southeast. The Cherokee challenged Georgia's actions in court and won a Supreme Court ruling in 1832. However, the ruling was not meaningfully enforced, and removal continued. In 1838–39, federal troops forced roughly 16,000 Cherokee people west. Thousands died during the journey or in the camps. This was not the end of Native history, nor was it the end of federal efforts to take Native land. Native nations survived, rebuilt their communities, and continue to govern themselves today.",
+      "interactiveHint": "Follow the map to see how removal policies affected Native homelands."
+    },
+    "slavery": {
+      "eyebrow": "Chapter Five",
+      "duration": "",
+      "title": "Expansion and the Question of Slavery",
+      "lead": "Every new territory brought with it a question that the United States had repeatedly failed to settle: would slavery be legal there? The answer mattered not only to the people living in those territories, but also to the balance of power in the Senate. As the country continued to expand, this disagreement became increasingly difficult to contain.",
+      "body": "The Missouri Compromise of 1820 admitted Missouri as a slave state and Maine as a free state, while also drawing a line across the Louisiana Purchase to limit the expansion of slavery. The Compromise of 1850 admitted California as a free state, but included a stricter Fugitive Slave Act. Then, in 1854, the Kansas–Nebraska Act replaced the earlier boundary with popular sovereignty, allowing settlers to vote on the issue themselves. The result was violence in Kansas. What had once been treated as a political disagreement was becoming a much larger conflict, one that compromise was increasingly unable to resolve.",
+      "interactiveHint": "Follow the compromises and legislation to see how the debate over slavery changed."
+    },
+    "continental": {
+      "eyebrow": "Chapter Six",
+      "duration": "",
+      "title": "A Continental Nation",
+      "lead": "During the Civil War, Congress passed several laws intended to encourage settlement and connect the country. The Homestead Act offered land to settlers who agreed to farm it, while federal support helped fund a transcontinental railroad. When the railroad was completed in 1869, a journey that had once taken months could be made in about a week.",
+      "body": "Railroads made it easier to move people and goods, and western markets became increasingly connected to the rest of the country. Yet this development occurred alongside the continued loss of Native land. The Dawes Act of 1887 divided many tribal lands into individual allotments, while making other land available to non-Native buyers. In 1890, the Census Bureau reported that it could no longer identify a clear frontier line. This was not to say that the consequences of expansion had ended. The country had grown considerably, but the benefits of that growth, and its costs, were not shared equally.",
+      "bannerCaption": "The railroad connected the country, crossing land taken from Native nations."
+    }
+  },
+  "expansionMap": {
+    "mapAriaTemplate": "Map of United States territorial growth as of {year}: {title}",
+    "contextLabels": {
+      "mexico": "MEXICO",
+      "britishNorthAmerica": "BRITISH NORTH AMERICA",
+      "north": "N"
+    },
+    "regionLabels": {
+      "original": "Original United States",
+      "louisiana": "Louisiana Purchase · 1803",
+      "oregon": "Oregon Country · 1846",
+      "texas": "Texas · 1845",
+      "mexican-cession": "Mexican Cession · 1848",
+      "gadsden": "GADSDEN PURCHASE · 1853"
+    },
+    "sliderGroupLabel": "Expansion year slider",
+    "sliderAriaLabel": "Scrub through the years",
+    "sliderHint": "Drag the slider or use the arrow keys",
+    "valueTextTemplate": "{year}: {title}",
+    "milestonesGroupLabel": "Acquisition milestones",
+    "legendGroupLabel": "Map legend",
+    "events": [
+      {
+        "id": "louisiana-purchase",
+        "year": 1803,
+        "title": "Louisiana Purchase",
+        "shortTitle": "1803 · Louisiana",
+        "regionId": "louisiana",
+        "description": "The United States purchased France's claim to a vast area west of the Mississippi for about $15 million, nearly doubling the territory it claimed.",
+        "significance": "The purchase greatly expanded U.S. territorial claims. However, many Native nations already lived on this land, and they were not consulted as part of the agreement."
+      },
+      {
+        "id": "lewis-clark",
+        "year": 1804,
+        "displayYear": "1804–1806",
+        "title": "Lewis & Clark Expedition",
+        "shortTitle": "1804 · Lewis & Clark",
+        "regionId": null,
+        "description": "President Jefferson sent the expedition west, traveling up the Missouri River and down the Columbia to the Pacific. Along the way, its members recorded information about the region, including its people, plants, and waterways.",
+        "significance": "The expedition gave U.S. leaders a greater understanding of the West. This information would later be used to guide trade, diplomacy, and settlement."
+      },
+      {
+        "id": "texas-annexation",
+        "year": 1845,
+        "title": "Texas Annexation",
+        "shortTitle": "1845 · Texas",
+        "regionId": "texas",
+        "description": "The United States annexed the Republic of Texas, which entered the Union as a slave state. Mexico continued to claim Texas, and the annexation brought the two countries closer to war.",
+        "significance": "The annexation expanded U.S. territory, but it also intensified the disagreement over slavery and made relations with Mexico considerably worse."
+      },
+      {
+        "id": "oregon-treaty",
+        "year": 1846,
+        "title": "Oregon Treaty",
+        "shortTitle": "1846 · Oregon",
+        "regionId": "oregon",
+        "description": "Britain and the United States settled their competing claims to the Oregon Country. Under the treaty, the border followed the 49th parallel westward to the Pacific.",
+        "significance": "The agreement avoided a war with Britain. However, the region was already home to Native nations, and Indigenous people and traders had traveled through it for generations."
+      },
+      {
+        "id": "mexican-cession",
+        "year": 1848,
+        "displayYear": "1846–1848",
+        "title": "War with Mexico & the Cession",
+        "shortTitle": "1848 · Mexican Cession",
+        "regionId": "mexican-cession",
+        "description": "Following the U.S.–Mexican War, the Treaty of Guadalupe Hidalgo transferred California and much of the Southwest to the United States. The Rio Grande became part of the new border.",
+        "significance": "The United States gained a considerable amount of territory. Almost immediately, however, Americans began arguing over whether slavery would be permitted in these new lands."
+      },
+      {
+        "id": "gadsden",
+        "year": 1853,
+        "title": "Gadsden Purchase",
+        "shortTitle": "1853 · Gadsden",
+        "regionId": "gadsden",
+        "description": "The United States purchased a strip of land from Mexico in what is now southern Arizona and New Mexico. One reason for the purchase was to make a southern railroad route easier to construct.",
+        "significance": "The purchase completed the major continental acquisitions that established the general shape of the contiguous United States."
+      }
+    ]
+  },
+  "migrations": {
+    "groupLabel": "Choose a trail",
+    "mapAriaTemplate": "Map of the {name} corridor, from {from} to {to}",
+    "trailheadLabel": "MISSOURI RIVER",
+    "panelLabels": {
+      "who": "Who traveled",
+      "why": "Why they went",
+      "transformed": "What changed"
+    },
+    "routes": [
+      {
+        "id": "oregon",
+        "name": "Oregon Trail",
+        "fromLabel": "Missouri River towns",
+        "toLabel": "Willamette Valley, Oregon",
+        "who": "Many travelers were farming families who made the journey in wagon trains. Groups generally departed in the spring, and the trip took about five months.",
+        "why": "Many hoped to find fertile farmland in the Willamette Valley at a price they could afford, and to establish a life with greater independence.",
+        "transformation": "Towns, ferries, and forts developed along the route. Settlement also placed greater pressure on Native nations, whose homelands and established travel routes crossed the trail."
+      },
+      {
+        "id": "california",
+        "name": "California Trail",
+        "fromLabel": "Missouri River towns",
+        "toLabel": "Sacramento Valley, California",
+        "who": "The route was used by gold seekers, farmers, merchants, and families. After 1848, people came from many different parts of the world.",
+        "why": "Initially, many traveled to California in the hope of finding gold. In later years, farmland, ports, and growing towns continued to attract newcomers.",
+        "transformation": "Mining camps and cities grew rapidly. Native Californians, meanwhile, suffered devastating losses through disease, violence, and the seizure of their lands."
+      },
+      {
+        "id": "santa-fe",
+        "name": "Santa Fe Trail",
+        "fromLabel": "Missouri River towns",
+        "toLabel": "Santa Fe, New Mexico",
+        "who": "Traders carried manufactured goods west, although soldiers and other travelers later made use of the route as well. Regular trade began in 1821.",
+        "why": "Merchants hoped to exchange American goods for items such as silver, mules, and furs in the markets of Mexican New Mexico.",
+        "transformation": "The trail connected Missouri with the Southwest before the region became part of the United States. American trade and influence were already growing, even before annexation."
+      }
+    ]
+  },
+  "displacement": {
+    "stepsGroupLabel": "Removal narrative steps",
+    "mapAria": "Map: Southeastern homelands shaded in the east, and a forced-removal route westward to Indian Territory in present-day Oklahoma",
+    "labels": {
+      "mississippi": "MISSISSIPPI R.",
+      "homelands": "SOUTHEASTERN HOMELANDS",
+      "indianTerritory": "INDIAN TERRITORY",
+      "oklahomaNote": "(PRESENT-DAY OKLAHOMA)",
+      "removalAuthorized": "REMOVAL AUTHORIZED · 1830"
+    },
+    "stepPrefix": "Step",
+    "steps": [
+      {
+        "id": "homelands",
+        "index": "01",
+        "emphasis": "homelands",
+        "title": "These were homelands, not empty land",
+        "body": "The Southeast was home to many self-governing Native nations, including the Cherokee, Choctaw, Chickasaw, Muscogee (Creek), and Seminole. Some had established farms, schools, newspapers, and written constitutions. In other words, these were established communities with their own governments and histories, not wilderness waiting for someone to settle it."
+      },
+      {
+        "id": "act",
+        "index": "02",
+        "emphasis": "policy",
+        "title": "1830 — Removal becomes federal policy",
+        "body": "The Indian Removal Act gave the federal government authority to negotiate the exchange of Native homelands in the Southeast for land west of the Mississippi. White settlers and southern states wanted this land for agriculture, including cotton plantations worked by enslaved people. For Native nations, however, removal meant being pressured to surrender homelands that they had defended through treaties and political action."
+      },
+      {
+        "id": "sovereignty",
+        "index": "03",
+        "emphasis": "policy",
+        "title": "The Cherokee fight for their rights",
+        "body": "The Cherokee challenged removal through both the courts and diplomacy. In Worcester v. Georgia (1832), the Supreme Court ruled that Georgia could not enforce its laws within Cherokee territory. However, the ruling was not meaningfully enforced. Removal continued under a disputed treaty signed by a small group, despite the opposition of the elected Cherokee government."
+      },
+      {
+        "id": "trail-of-tears",
+        "index": "04",
+        "emphasis": "route",
+        "title": "1838–39 — The forced journey west",
+        "body": "Federal troops forced Cherokee families into holding camps before sending them west in groups, by river, wagon, and on foot. Of the roughly 16,000 people removed, thousands died either during the journey or while in the camps."
+      },
+      {
+        "id": "aftermath",
+        "index": "05",
+        "emphasis": "consequences",
+        "title": "The consequences — and the survival of Native nations",
+        "body": "After removal, settlers and businesses took over land in the Southeast, and cotton production expanded through the use of enslaved labor. Federal removal policies also influenced later efforts to take Native land elsewhere. However, Native history did not end with removal. The Cherokee Nation rebuilt its government in what is now Oklahoma, the Eastern Band of Cherokee remained in North Carolina, and Native nations continue to exercise and defend their sovereignty today."
+      }
+    ]
+  },
+  "slavery": {
+    "ui": {
+      "stepsGroupLabel": "Political milestones",
+      "balanceHeading": "The balance between free and slave states",
+      "balanceSegments": [
+        "Preserved",
+        "Strained",
+        "Broken"
+      ],
+      "diagramTitle": "The Louisiana Purchase — slavery north of the line prohibited, Missouri excepted",
+      "northLabel": "SLAVERY PROHIBITED (NORTH)",
+      "southLabel": "OPEN TO SLAVERY (SOUTH)",
+      "repealedLabel": "REPEALED 1854",
+      "mississippiLabel": "MISSISSIPPI R.",
+      "territoryLabel": "LOUISIANA PURCHASE TERRITORY",
+      "ariaInForce": "Diagram: the 36 degree 30 minute line divides the Louisiana Purchase; slavery is prohibited north of it",
+      "ariaRepealed": "Diagram: the 36 degree 30 minute line is struck through, repealed in 1854"
+    },
+    "events": [
+      {
+        "id": "missouri-compromise",
+        "year": "1820",
+        "title": "The Missouri Compromise",
+        "body": "Maine entered the Union as a free state, while Missouri entered as a slave state, preserving the balance in the Senate. The compromise also prohibited slavery north of 36°30′ in the Louisiana Purchase, with Missouri as an exception. For a time, this agreement helped ease the conflict over the expansion of slavery.",
+        "balance": "preserved",
+        "balanceLabel": "Balance held — for now",
+        "missouriLineInForce": true
+      },
+      {
+        "id": "compromise-1850",
+        "year": "1850",
+        "title": "The Compromise of 1850",
+        "body": "California entered the Union as a free state, disrupting the balance between free and slave states in the Senate. Utah and New Mexico were organized without a federal prohibition on slavery. The agreement also included a stricter Fugitive Slave Act, requiring officials and citizens in free states to help return people who had escaped slavery.",
+        "balance": "strained",
+        "balanceLabel": "The balance begins to shift",
+        "missouriLineInForce": true
+      },
+      {
+        "id": "kansas-nebraska",
+        "year": "1854",
+        "title": "The Kansas–Nebraska Act",
+        "body": "Congress organized Kansas and Nebraska around the principle of popular sovereignty, allowing settlers to vote on whether slavery would be legal. In doing so, the law effectively overturned the Missouri Compromise line. Opposition to the act helped bring the Republican Party together around the goal of preventing slavery's expansion.",
+        "balance": "broken",
+        "balanceLabel": "The old compromise breaks down",
+        "missouriLineInForce": false
+      },
+      {
+        "id": "bleeding-kansas",
+        "year": "1854–1861",
+        "title": "Bleeding Kansas",
+        "body": "Proslavery and antislavery settlers moved to Kansas in order to influence the vote. Their disagreement soon turned violent, with raids and attacks on settlements. The conflict demonstrated how difficult it had become to settle the question of slavery through political compromise.",
+        "balance": "broken",
+        "balanceLabel": "Compromise fails — violence in Kansas",
+        "missouriLineInForce": false
+      }
+    ]
+  },
+  "capstone": {
+    "eyebrow": "Capstone — 1862–1890",
+    "title": "A connected country — and the costs of connection",
+    "chipLabel": "1862–1890 · One generation",
+    "footNote": "From the Homestead and railway laws of 1862 to the Census Bureau's report in 1890, the development of new infrastructure and the loss of Native land occurred alongside one another.",
+    "ui": {
+      "previous": "Previous",
+      "nextEvent": "Next event",
+      "scrubberGroupLabel": "Timeline scrubber",
+      "scrubberAriaLabel": "Scrub through the years",
+      "sliderHint": "Drag the slider or use the arrow keys",
+      "milestonesGroupLabel": "Milestones",
+      "valueTextTemplate": "{year}: {title}"
+    },
+    "events": [
+      {
+        "id": "acts-1862",
+        "year": 1862,
+        "displayYear": "1862",
+        "title": "Homestead & Pacific Railway Acts",
+        "shortTitle": "Homestead & Railway Acts",
+        "period": "Civil War Era",
+        "category": "Land & Infrastructure",
+        "region": "National",
+        "summary": "During the Civil War, Congress offered 160-acre homestead claims to settlers who agreed to farm the land for five years. It also provided support for the Union Pacific and Central Pacific railroads as they constructed a line across the country.",
+        "note": "Much of the land treated as public land had already been taken from Native nations, whether through treaties, political pressure, or force. These laws then made that land available to settlers and railroad companies."
+      },
+      {
+        "id": "transcontinental-1869",
+        "year": 1869,
+        "title": "Transcontinental Railroad Completed",
+        "shortTitle": "Transcontinental Railroad",
+        "period": "Reconstruction",
+        "category": "Infrastructure",
+        "region": "Promontory Summit, Utah Territory",
+        "summary": "The Union Pacific and Central Pacific railroads met in Utah on May 10, 1869. Travel across the country became considerably faster, while trade, migration, and national markets continued to grow.",
+        "note": "Immigrant workers constructed much of the railroad, including many Irish workers on the Union Pacific and Chinese workers on the Central Pacific. The railroad also crossed Native lands, at a time when Indigenous communities were being forced from their homelands."
+      },
+      {
+        "id": "dawes-1887",
+        "year": 1887,
+        "title": "Dawes Act (General Allotment Act)",
+        "shortTitle": "Dawes Act",
+        "period": "Gilded Age",
+        "category": "Federal Indian Policy",
+        "region": "National",
+        "summary": "The Dawes Act divided many tribal lands into individual allotments. Land remaining after the allotments was then made available for non-Native settlement and purchase. The policy was presented as a means of assimilating Native people, although it weakened tribal landholding and sovereignty.",
+        "note": "By 1934, Native nations had lost tens of millions of acres through allotment. In this sense, the loss of Native land continued long after the transcontinental railroad had been completed."
+      },
+      {
+        "id": "census-1890",
+        "year": 1890,
+        "title": "The Census & the 'Closing' of the Frontier",
+        "shortTitle": "1890 Census",
+        "period": "Gilded Age",
+        "category": "Interpretation",
+        "region": "National",
+        "summary": "The Census Bureau reported that settlement had spread so widely that it could no longer identify a clear frontier line. Historian Frederick Jackson Turner later used this finding as the basis for a well-known, and heavily debated, argument about the role of the frontier in American history.",
+        "note": "The disappearance of a line on a census map did not mean that Native peoples, or the consequences of expansion, had disappeared. Rather, it reflected how thoroughly settlement, railroads, and new political boundaries had changed the map."
+      }
+    ]
+  },
+  "sources": {
+    "eyebrow": "Sources & Credits",
+    "heading": "The sources behind this presentation.",
+    "items": [
+      {
+        "name": "National Archives",
+        "href": "https://www.archives.gov",
+        "note": "Federal records, treaties, and legislation that provide much of the historical basis for this presentation."
+      },
+      {
+        "name": "Library of Congress",
+        "href": "https://www.loc.gov",
+        "note": "Historical maps, photographs, prints, newspapers, and other collections of primary sources."
+      },
+      {
+        "name": "National Park Service",
+        "href": "https://www.nps.gov",
+        "note": "Historical information on the Oregon, California, and Santa Fe Trails, as well as the forced removal of Native nations."
+      },
+      {
+        "name": "Smithsonian Institution",
+        "href": "https://www.si.edu",
+        "note": "Museum research and collections concerning Native nations, migration, and the history of the American West."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "A final question",
+    "heading": "Who gained from expansion — and who paid the price?",
+    "body": "Westward expansion helped shape the United States that exists today. It brought new land, trade, and connections between distant parts of the country, but it also involved forced removal, the loss of Native homelands, and growing political conflict. These outcomes are not separate histories; they are part of the same process. To understand how the country grew, it is necessary to consider both what expansion made possible and what it cost.",
+    "ctaLabel": "Explore the map again",
+    "ctaHref": "#acquiring",
+    "note": "Westward Expansion · 1803–1890"
+  },
+  "ornaments": {
+    "compassNorth": "N"
+  },
+  "imageryAlt": {
+    "hero": "A mountain valley at dawn, with sunlight falling across distant ridges",
+    "vision": "Rolling hills fading into the morning mist",
+    "movement": "An open field beneath a wide evening sky",
+    "railroad": "Railroad tracks stretching toward the horizon at dusk",
+    "closing": "A mountain lake beneath a high summit"
+  }
+}

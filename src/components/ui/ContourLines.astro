@@ -1,0 +1,25 @@
+---
+/** Decorative topographic contour lines — aria-hidden. */
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 600 400"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  preserveAspectRatio="xMidYMid slice"
+>
+  <g stroke="currentColor" stroke-width="1">
+    <path d="M-20 320 C120 240 220 360 340 280 C450 208 540 260 630 180" opacity="0.5" />
+    <path d="M-20 280 C120 200 230 320 350 238 C460 164 545 220 630 138" opacity="0.42" />
+    <path d="M-20 240 C130 158 240 282 360 196 C470 120 550 178 630 96" opacity="0.35" />
+    <path d="M-20 200 C140 116 250 242 370 154 C480 78 555 134 630 54" opacity="0.28" />
+    <path d="M-20 160 C150 74 260 200 380 112 C490 36 560 90 630 14" opacity="0.2" />
+    <path d="M-20 120 C160 32 270 158 390 70 C500 -6 565 46 630 -26" opacity="0.14" />
+  </g>
+</svg>

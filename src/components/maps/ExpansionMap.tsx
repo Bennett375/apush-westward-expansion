@@ -1,0 +1,229 @@
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  expansionEnd,
+  expansionEvents,
+  expansionStart,
+  formatExpansionYear,
+  nearestExpansionEvent,
+} from "../../data/expansion";
+import { content, fillTemplate } from "../../data/content";
+import { CONUS_PATH, MAP_H, MAP_W, TERRITORY_REGIONS, pathFrom, xy } from "./usGeography";
+
+/**
+ * Chapter Two interactive: territorial expansion timeline map.
+ * All copy (labels, aria strings, events) comes from
+ * src/data/content.json (`expansionMap.*`); geometry from usGeography.ts.
+ * Drag the year slider (1803–1853) and territories enter the United States
+ * cumulatively, each in its own earth tone, with the active acquisition
+ * highlighted.
+ */
+export default function ExpansionMap() {
+  const reduce = useReducedMotion();
+  const ui = content.expansionMap;
+  const [year, setYear] = useState(expansionStart);
+  const selected = useMemo(() => nearestExpansionEvent(year), [year]);
+  const percent = ((year - expansionStart) / (expansionEnd - expansionStart)) * 100;
+
+  const detailMotion = {
+    initial: { opacity: 0, y: reduce ? 0 : 10 },
+    animate: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: reduce ? 0 : -8 },
+    transition: { duration: reduce ? 0.01 : 0.35, ease: [0.22, 1, 0.36, 1] as const },
+  };
+
+  const regionLabel = (id: string) => ui.regionLabels[id] ?? id;
+
+  return (
+    <div>
+      {/* Map */}
+      <div className="border border-paper/15 bg-coal/70 p-3 sm:p-5">
+        <svg
+          viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+          className="h-auto w-full"
+          role="img"
+          aria-label={fillTemplate(ui.mapAriaTemplate, {
+            year: formatExpansionYear(selected),
+            title: selected.title,
+          })}
+        >
+          <defs>
+            <clipPath id="conus-clip">
+              <path d={CONUS_PATH} />
+            </clipPath>
+          </defs>
+
+          {/* cartographic grid */}
+          {Array.from({ length: 9 }, (_, i) => (i + 1) * 100).map((x) => (
+            <line key={`v${x}`} x1={x} y1="0" x2={x} y2={MAP_H} stroke="rgba(239,231,211,0.05)" />
+          ))}
+          {Array.from({ length: 5 }, (_, i) => (i + 1) * 90).map((y) => (
+            <line key={`h${y}`} x1="0" y1={y} x2={MAP_W} y2={y} stroke="rgba(239,231,211,0.05)" />
+          ))}
+
+          {/* neighboring-context labels (faint, always present) */}
+          <text x={xy([-108, 27.2])[0]} y={xy([-108, 27.2])[1]} textAnchor="middle" fill="rgba(239,231,211,0.35)" fontSize="17" letterSpacing="5" fontFamily="IBM Plex Mono, monospace">{ui.contextLabels.mexico}</text>
+          <text x={xy([-104, 50.6])[0]} y={xy([-104, 50.6])[1]} textAnchor="middle" fill="rgba(239,231,211,0.35)" fontSize="15" letterSpacing="5" fontFamily="IBM Plex Mono, monospace">{ui.contextLabels.britishNorthAmerica}</text>
+
+          {/* national outline */}
+          <path d={CONUS_PATH} fill="#221E18" stroke="rgba(239,231,211,0.45)" strokeWidth="1.5" />
+
+          {/* acquisition regions, clipped to the outline */}
+          <g clipPath="url(#conus-clip)">
+            {TERRITORY_REGIONS.map((region) => {
+              const active = region.fromYear <= year;
+              const highlighted = selected.regionId === region.id;
+              return (
+                <path
+                  key={region.id}
+                  d={pathFrom(region.points, true)}
+                  fill={region.fill}
+                  opacity={active ? (highlighted ? 0.95 : 0.62) : 0}
+                  stroke={highlighted ? "#EFE7D3" : "rgba(239,231,211,0.14)"}
+                  strokeWidth={highlighted ? 2 : 1}
+                  style={{ transition: "opacity 700ms ease" }}
+                />
+              );
+            })}
+          </g>
+
+          {/* region labels */}
+          {TERRITORY_REGIONS.filter((r) => r.id !== "gadsden" && r.fromYear <= year).map((region) => (
+            <text
+              key={region.id}
+              x={xy(region.labelAt)[0]}
+              y={xy(region.labelAt)[1]}
+              textAnchor="middle"
+              fill="#F2E9D8"
+              fontSize="15"
+              letterSpacing="2.5"
+              fontFamily="IBM Plex Mono, monospace"
+              opacity={selected.regionId === region.id ? 1 : 0.72}
+              style={{ paintOrder: "stroke", stroke: "rgba(19,17,16,0.75)", strokeWidth: 3.5 }}
+            >
+              {regionLabel(region.id).toUpperCase()}
+            </text>
+          ))}
+
+          {/* Gadsden callout (region is a thin strip; label sits below the border) */}
+          {year >= 1853 && (
+            <g>
+              <line
+                x1={xy([-110.5, 32.2])[0]} y1={xy([-110.5, 32.2])[1]}
+                x2={xy([-110.5, 29.6])[0]} y2={xy([-110.5, 29.6])[1]}
+                stroke="#DEA964" strokeWidth="1.5" strokeDasharray="3 3"
+              />
+              <circle cx={xy([-110.5, 32.2])[0]} cy={xy([-110.5, 32.2])[1]} r="3.5" fill="#DEA964" />
+              <text
+                x={xy([-110.5, 28.8])[0]} y={xy([-110.5, 28.8])[1]}
+                textAnchor="middle" fill="#DEA964" fontSize="15" letterSpacing="2.5"
+                fontFamily="IBM Plex Mono, monospace"
+              >
+                {ui.regionLabels.gadsden}
+              </text>
+            </g>
+          )}
+
+          {/* north arrow */}
+          <g transform={`translate(${MAP_W - 46} 34)`} stroke="rgba(239,231,211,0.6)" fill="none">
+            <path d="M0 18 L0 -6 M-5 2 L0 -8 L5 2" strokeWidth="1.5" />
+            <text y="-14" textAnchor="middle" fill="rgba(239,231,211,0.6)" stroke="none" fontSize="13" fontFamily="IBM Plex Mono, monospace">{ui.contextLabels.north}</text>
+          </g>
+        </svg>
+      </div>
+
+      {/* Detail + controls */}
+      <div className="mt-8 grid gap-10 lg:grid-cols-2">
+        <div aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.article key={selected.id} {...detailMotion}>
+              <p className="font-display text-5xl font-light leading-none text-paper sm:text-6xl">
+                {formatExpansionYear(selected)}
+              </p>
+              <h3 className="mt-3 font-display text-2xl font-light italic text-sand sm:text-3xl">
+                {selected.title}
+              </h3>
+              <p className="mt-4 leading-relaxed text-paper/80">{selected.description}</p>
+              <p className="mt-5 border-l-2 border-copper pl-4 font-display text-sm italic leading-relaxed text-paper/60">
+                {selected.significance}
+              </p>
+            </motion.article>
+          </AnimatePresence>
+        </div>
+
+        <div>
+          <div className="relative h-12" role="group" aria-label={ui.sliderGroupLabel}>
+            <div className="absolute inset-x-0 top-[23px] h-px bg-paper/20" aria-hidden="true" />
+            <div
+              className="absolute left-0 top-[23px] h-px bg-copper transition-[width] duration-150"
+              style={{ width: `${percent}%` }}
+              aria-hidden="true"
+            />
+            {expansionEvents.map((event) => (
+              <span
+                key={event.id}
+                className={`absolute top-[19px] h-2.5 w-2.5 -translate-x-1/2 rounded-full ${
+                  event.id === selected.id ? "bg-copper ring-4 ring-copper/25" : "bg-paper/50"
+                }`}
+                style={{ left: `${((event.year - expansionStart) / (expansionEnd - expansionStart)) * 100}%` }}
+                aria-hidden="true"
+              />
+            ))}
+            <input
+              type="range"
+              className="timeline-range absolute inset-x-0 top-0 z-10 h-12 w-full"
+              min={expansionStart}
+              max={expansionEnd}
+              step={1}
+              value={year}
+              onChange={(e) => setYear(Number(e.target.value))}
+              aria-label={ui.sliderAriaLabel}
+              aria-valuetext={fillTemplate(ui.valueTextTemplate, {
+                year: formatExpansionYear(selected),
+                title: selected.title,
+              })}
+            />
+          </div>
+          <div className="flex justify-between font-mono text-[10px] uppercase tracking-widest2 text-paper/40" aria-hidden="true">
+            <span>{expansionStart}</span>
+            <span className="hidden sm:inline">{ui.sliderHint}</span>
+            <span>{expansionEnd}</span>
+          </div>
+
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label={ui.milestonesGroupLabel}>
+            {expansionEvents.map((event) => {
+              const active = event.id === selected.id;
+              return (
+                <li key={event.id}>
+                  <button
+                    type="button"
+                    onClick={() => setYear(event.year)}
+                    aria-current={active ? "true" : undefined}
+                    className={`border px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                      active
+                        ? "border-copper bg-copper/15 text-copperlight"
+                        : "border-paper/25 text-paper/65 hover:border-paper/50 hover:text-paper"
+                    }`}
+                  >
+                    {event.shortTitle}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <ul className="mt-7 space-y-2 text-sm text-paper/60" aria-label={ui.legendGroupLabel}>
+            {TERRITORY_REGIONS.filter((r) => r.id !== "original").map((region) => (
+              <li key={region.id} className="flex items-center gap-3">
+                <span className="h-3 w-3 shrink-0 border border-paper/30" style={{ backgroundColor: region.fill }} aria-hidden="true" />
+                <span className={`font-mono text-[11px] uppercase tracking-wider ${region.fromYear <= year ? "text-paper/80" : "text-paper/35"}`}>
+                  {regionLabel(region.id)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,124 @@
+---
+import { presentation } from "../../data/presentation";
+import { content } from "../../data/content";
+
+/**
+ * Fixed navigation. Transparent over the hero; gains a charcoal backdrop,
+ * border, and a thin copper scroll-progress line once the user scrolls.
+ * Pure Astro + a few lines of inline script — no hydration cost.
+ */
+---
+
+<header
+  id="site-nav"
+  class="fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500"
+>
+  <div class="mx-auto flex max-w-shell items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
+    <a href="#top" class="group flex items-baseline gap-3" aria-label={`${presentation.wordmark} ${content.site.navAria.homeSuffix}`}>
+      <span class="font-display text-2xl font-light tracking-tight text-paper">
+        {presentation.wordmark}
+      </span>
+      <span class="hidden font-mono text-[10px] uppercase tracking-widest2 text-paper/50 lg:inline">
+        {presentation.wordmarkSuffix}
+      </span>
+    </a>
+
+    <nav aria-label={content.site.navAria.primary} class="hidden items-center gap-5 lg:flex lg:gap-7">
+      {
+        presentation.navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="font-mono text-[10px] uppercase tracking-widest2 text-paper/70 transition-colors hover:text-paper lg:text-[11px]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href={presentation.primaryCta.href}
+        class="border border-copper/80 px-5 py-2.5 font-mono text-[11px] uppercase tracking-widest2 text-copperlight transition-colors hover:bg-copper hover:text-ink"
+      >
+        {presentation.primaryCta.label}
+      </a>
+    </nav>
+
+    <button
+      id="nav-toggle"
+      type="button"
+      class="flex flex-col gap-1.5 p-2 lg:hidden"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      aria-label={content.site.navAria.openMenu}
+    >
+      <span class="block h-px w-7 bg-paper"></span>
+      <span class="block h-px w-7 bg-paper"></span>
+      <span class="block h-px w-5 bg-paper"></span>
+    </button>
+  </div>
+
+  <div
+    id="nav-menu"
+    class="hidden border-t border-paper/10 bg-ink/95 px-5 py-5 backdrop-blur lg:hidden"
+  >
+    <nav aria-label={content.site.navAria.mobile} class="flex flex-col gap-4">
+      {
+        presentation.navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="font-mono text-xs uppercase tracking-widest2 text-paper/80"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href={presentation.primaryCta.href}
+        class="mt-2 w-fit border border-copper px-5 py-2.5 font-mono text-[11px] uppercase tracking-widest2 text-copperlight"
+      >
+        {presentation.primaryCta.label}
+      </a>
+    </nav>
+  </div>
+
+  <div
+    id="scroll-progress"
+    class="h-px origin-left bg-copper"
+    style="transform: scaleX(0)"
+    aria-hidden="true"
+  ></div>
+</header>
+
+<script define:vars={{ navOpenLabel: content.site.navAria.openMenu, navCloseLabel: content.site.navAria.closeMenu }}>
+  const header = document.getElementById("site-nav");
+  const progress = document.getElementById("scroll-progress");
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("nav-menu");
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (y > 40) {
+      header?.classList.add("bg-ink/85", "backdrop-blur-md", "border-b", "border-paper/10");
+    } else {
+      header?.classList.remove("bg-ink/85", "backdrop-blur-md", "border-b", "border-paper/10");
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? y / max : 0;
+    if (progress) progress.style.transform = `scaleX(${ratio})`;
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  toggle?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? navCloseLabel : navOpenLabel);
+  });
+
+  menu?.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      toggle?.setAttribute("aria-expanded", "false");
+    }),
+  );
+</script>

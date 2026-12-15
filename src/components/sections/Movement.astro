@@ -1,0 +1,49 @@
+---
+import SectionHeading from "../ui/SectionHeading";
+import MigrationRoutes from "../maps/MigrationRoutes";
+import { narrative } from "../../data/narrative";
+import { imagery } from "../../data/presentation";
+
+const copy = narrative.movement;
+---
+
+<section id="movement" aria-labelledby="movement-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-32">
+  <div class="grain pointer-events-none absolute inset-0 opacity-[0.045]" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
+    <div class="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+      <div>
+        <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
+          <span id="movement-heading">{copy.title}</span>
+        </SectionHeading>
+        <p class="mt-8 font-display text-xl font-light leading-relaxed text-ink/90 sm:text-2xl">
+          {copy.lead}
+        </p>
+        <p class="mt-5 max-w-xl leading-relaxed text-ink/70">{copy.body}</p>
+        <p class="mt-8 flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest2 text-rust">
+          <span class="inline-block h-px w-8 bg-rust" aria-hidden="true"></span>
+          {copy.interactiveHint}
+        </p>
+      </div>
+
+      <figure>
+        <div class="border border-ink/20 bg-cream p-2.5">
+          <img
+            src={imagery.movement}
+            alt={imagery.movementAlt}
+            loading="lazy"
+            decoding="async"
+            class="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+        <figcaption class="mt-3 font-mono text-[10px] uppercase tracking-widest2 text-ink/50">
+          {copy.caption}
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="mt-14">
+      <MigrationRoutes client:load />
+    </div>
+  </div>
+</section>

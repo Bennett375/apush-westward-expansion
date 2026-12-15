@@ -1,0 +1,26 @@
+---
+/** Decorative compass rose — cartographic ornament, aria-hidden. */
+import { content } from "../../data/content";
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 120 120"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="0.75" opacity="0.5" />
+  <circle cx="60" cy="60" r="34" stroke="currentColor" stroke-width="0.5" opacity="0.35" />
+  <path
+    d="M60 10 L66 54 L110 60 L66 66 L60 110 L54 66 L10 60 L54 54 Z"
+    fill="currentColor"
+    opacity="0.55"
+  />
+  <path d="M60 26 L63 57 L94 60 L63 63 L60 94 L57 63 L26 60 L57 57 Z" fill="currentColor" opacity="0.3" />
+  <text x="60" y="22" text-anchor="middle" fill="currentColor" font-size="9" font-family="IBM Plex Mono, monospace" opacity="0.8">{content.ornaments.compassNorth}</text>
+</svg>
