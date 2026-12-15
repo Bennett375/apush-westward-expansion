@@ -37,7 +37,7 @@ export default function ExpansionMap() {
   return (
     <div>
       {/* Map */}
-      <div className="border-y border-paper/25 bg-[#1E1912] px-3 py-4 sm:px-5">
+      <div className="border-y border-aged bg-cream px-3 py-4 sm:px-5">
         <svg
           viewBox={`0 0 ${MAP_W} ${MAP_H}`}
           className="h-auto w-full"
@@ -55,18 +55,18 @@ export default function ExpansionMap() {
 
           {/* cartographic grid */}
           {Array.from({ length: 9 }, (_, i) => (i + 1) * 100).map((x) => (
-            <line key={`v${x}`} x1={x} y1="0" x2={x} y2={MAP_H} stroke="rgba(239,231,211,0.05)" />
+            <line key={`v${x}`} x1={x} y1="0" x2={x} y2={MAP_H} stroke="rgba(41,41,35,0.07)" />
           ))}
           {Array.from({ length: 5 }, (_, i) => (i + 1) * 90).map((y) => (
-            <line key={`h${y}`} x1="0" y1={y} x2={MAP_W} y2={y} stroke="rgba(239,231,211,0.05)" />
+            <line key={`h${y}`} x1="0" y1={y} x2={MAP_W} y2={y} stroke="rgba(41,41,35,0.07)" />
           ))}
 
           {/* neighboring-context labels (faint, always present) */}
-          <text x={xy([-108, 27.2])[0]} y={xy([-108, 27.2])[1]} textAnchor="middle" fill="rgba(239,231,211,0.35)" fontSize="17" letterSpacing="5" fontFamily="Newsreader, Georgia, serif">{ui.contextLabels.mexico}</text>
-          <text x={xy([-104, 50.6])[0]} y={xy([-104, 50.6])[1]} textAnchor="middle" fill="rgba(239,231,211,0.35)" fontSize="15" letterSpacing="5" fontFamily="Newsreader, Georgia, serif">{ui.contextLabels.britishNorthAmerica}</text>
+          <text x={xy([-108, 27.2])[0]} y={xy([-108, 27.2])[1]} textAnchor="middle" fill="rgba(41,41,35,0.45)" fontSize="17" letterSpacing="5" fontFamily="Playfair Display, Georgia, serif">{ui.contextLabels.mexico}</text>
+          <text x={xy([-104, 50.6])[0]} y={xy([-104, 50.6])[1]} textAnchor="middle" fill="rgba(41,41,35,0.45)" fontSize="15" letterSpacing="5" fontFamily="Playfair Display, Georgia, serif">{ui.contextLabels.britishNorthAmerica}</text>
 
           {/* national outline */}
-          <path d={CONUS_PATH} fill="#221E18" stroke="rgba(239,231,211,0.45)" strokeWidth="1.5" />
+          <path d={CONUS_PATH} fill="#E7DCC2" stroke="rgba(41,41,35,0.55)" strokeWidth="1.5" />
 
           {/* acquisition regions, clipped to the outline */}
           <g clipPath="url(#conus-clip)">
@@ -79,7 +79,7 @@ export default function ExpansionMap() {
                   d={pathFrom(region.points, true)}
                   fill={region.fill}
                   opacity={active ? (highlighted ? 0.95 : 0.62) : 0}
-                  stroke={highlighted ? "#EFE7D3" : "rgba(239,231,211,0.14)"}
+                  stroke={highlighted ? "#292923" : "rgba(41,41,35,0.3)"}
                   strokeWidth={highlighted ? 2 : 1}
                   style={{ transition: "opacity 700ms ease" }}
                 />
@@ -94,12 +94,12 @@ export default function ExpansionMap() {
               x={xy(region.labelAt)[0]}
               y={xy(region.labelAt)[1]}
               textAnchor="middle"
-              fill="#F2E9D8"
+              fill="#292923"
               fontSize="15"
               letterSpacing="2.5"
-              fontFamily="Newsreader, Georgia, serif"
+              fontFamily="Playfair Display, Georgia, serif"
               opacity={selected.regionId === region.id ? 1 : 0.72}
-              style={{ paintOrder: "stroke", stroke: "rgba(19,17,16,0.75)", strokeWidth: 3.5 }}
+              style={{ paintOrder: "stroke", stroke: "rgba(242,235,221,0.85)", strokeWidth: 3.5 }}
             >
               {regionLabel(region.id).toUpperCase()}
             </text>
@@ -111,13 +111,13 @@ export default function ExpansionMap() {
               <line
                 x1={xy([-110.5, 32.2])[0]} y1={xy([-110.5, 32.2])[1]}
                 x2={xy([-110.5, 29.6])[0]} y2={xy([-110.5, 29.6])[1]}
-                stroke="#DEA964" strokeWidth="1.5" strokeDasharray="3 3"
+                stroke="#A34732" strokeWidth="1.5" strokeDasharray="3 3"
               />
-              <circle cx={xy([-110.5, 32.2])[0]} cy={xy([-110.5, 32.2])[1]} r="3.5" fill="#DEA964" />
+              <circle cx={xy([-110.5, 32.2])[0]} cy={xy([-110.5, 32.2])[1]} r="3.5" fill="#A34732" />
               <text
                 x={xy([-110.5, 28.8])[0]} y={xy([-110.5, 28.8])[1]}
-                textAnchor="middle" fill="#DEA964" fontSize="15" letterSpacing="2.5"
-                fontFamily="Newsreader, Georgia, serif"
+                textAnchor="middle" fill="#A34732" fontSize="15" letterSpacing="2.5"
+                fontFamily="Playfair Display, Georgia, serif"
               >
                 {ui.regionLabels.gadsden}
               </text>
@@ -125,32 +125,32 @@ export default function ExpansionMap() {
           )}
 
           {/* neatline frames */}
-          <rect x="8" y="8" width={MAP_W - 16} height={MAP_H - 16} fill="none" stroke="rgba(239,231,211,0.4)" strokeWidth="1.5" />
-          <rect x="15" y="15" width={MAP_W - 30} height={MAP_H - 30} fill="none" stroke="rgba(239,231,211,0.18)" />
+          <rect x="8" y="8" width={MAP_W - 16} height={MAP_H - 16} fill="none" stroke="rgba(41,41,35,0.45)" strokeWidth="1.5" />
+          <rect x="15" y="15" width={MAP_W - 30} height={MAP_H - 30} fill="none" stroke="rgba(41,41,35,0.2)" />
 
           {/* longitude / latitude edge ticks */}
           {[-120, -105, -90, -75].map((lon) => (
-            <text key={lon} x={xy([lon, 24])[0]} y={MAP_H - 20} textAnchor="middle" fill="rgba(239,231,211,0.4)" fontSize="13" fontFamily="Newsreader, Georgia, serif">
+            <text key={lon} x={xy([lon, 24])[0]} y={MAP_H - 20} textAnchor="middle" fill="rgba(41,41,35,0.45)" fontSize="13" fontFamily="Playfair Display, Georgia, serif">
               {Math.abs(lon)}°W
             </text>
           ))}
           {[50, 40, 30].map((lat) => (
-            <text key={lat} x={22} y={xy([-124, lat])[1] + 4} fill="rgba(239,231,211,0.4)" fontSize="13" fontFamily="Newsreader, Georgia, serif">
+            <text key={lat} x={22} y={xy([-124, lat])[1] + 4} fill="rgba(41,41,35,0.45)" fontSize="13" fontFamily="Playfair Display, Georgia, serif">
               {lat}°N
             </text>
           ))}
 
           {/* cartouche */}
           <g>
-            <rect x="26" y="26" width="320" height="68" fill="rgba(23,20,16,0.85)" stroke="rgba(239,231,211,0.35)" />
-            <text x="46" y="60" fill="#EFE7D3" fontSize="28" fontFamily="Newsreader, Georgia, serif">{ui.cartoucheTitle}</text>
-            <text x="47" y="82" fill="rgba(239,231,211,0.65)" fontSize="16" fontStyle="italic" fontFamily="Newsreader, Georgia, serif">{ui.cartoucheSubtitle}</text>
+            <rect x="26" y="26" width="320" height="68" fill="rgba(242,235,221,0.92)" stroke="rgba(41,41,35,0.45)" />
+            <text x="46" y="60" fill="#292923" fontSize="28" fontFamily="Playfair Display, Georgia, serif">{ui.cartoucheTitle}</text>
+            <text x="47" y="82" fill="rgba(41,41,35,0.65)" fontSize="16" fontStyle="italic" fontFamily="Playfair Display, Georgia, serif">{ui.cartoucheSubtitle}</text>
           </g>
 
           {/* north arrow */}
-          <g transform={`translate(${MAP_W - 46} 34)`} stroke="rgba(239,231,211,0.6)" fill="none">
+          <g transform={`translate(${MAP_W - 46} 34)`} stroke="rgba(41,41,35,0.55)" fill="none">
             <path d="M0 18 L0 -6 M-5 2 L0 -8 L5 2" strokeWidth="1.5" />
-            <text y="-14" textAnchor="middle" fill="rgba(239,231,211,0.6)" stroke="none" fontSize="13" fontFamily="Newsreader, Georgia, serif">{ui.contextLabels.north}</text>
+            <text y="-14" textAnchor="middle" fill="rgba(41,41,35,0.55)" stroke="none" fontSize="13" fontFamily="Playfair Display, Georgia, serif">{ui.contextLabels.north}</text>
           </g>
         </svg>
       </div>
@@ -160,14 +160,14 @@ export default function ExpansionMap() {
         <div aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.article key={selected.id} {...detailMotion}>
-              <p className="font-display text-5xl font-light leading-none text-paper sm:text-6xl">
+              <p className="font-display text-5xl font-light leading-none text-ink sm:text-6xl">
                 {formatExpansionYear(selected)}
               </p>
-              <h3 className="mt-3 font-display text-2xl font-light italic text-sand sm:text-3xl">
+              <h3 className="mt-3 font-display text-2xl font-light italic text-rust sm:text-3xl">
                 {selected.title}
               </h3>
-              <p className="mt-4 leading-relaxed text-paper/80">{selected.description}</p>
-              <p className="mt-5 border-l-2 border-copper pl-4 font-display text-sm italic leading-relaxed text-paper/60">
+              <p className="mt-4 font-serif text-lg leading-relaxed text-ink/85">{selected.description}</p>
+              <p className="mt-5 border-l-2 border-copper pl-4 font-serif text-base italic leading-relaxed text-ink/65">
                 {selected.significance}
               </p>
             </motion.article>
@@ -176,7 +176,7 @@ export default function ExpansionMap() {
 
         <div>
           <div className="relative h-12" role="group" aria-label={ui.sliderGroupLabel}>
-            <div className="absolute inset-x-0 top-[23px] h-px bg-paper/20" aria-hidden="true" />
+            <div className="absolute inset-x-0 top-[23px] h-px bg-ink/20" aria-hidden="true" />
             <div
               className="absolute left-0 top-[23px] h-px bg-copper transition-[width] duration-150"
               style={{ width: `${percent}%` }}
@@ -186,7 +186,7 @@ export default function ExpansionMap() {
               <span
                 key={event.id}
                 className={`absolute top-[19px] h-2.5 w-2.5 -translate-x-1/2 rounded-full ${
-                  event.id === selected.id ? "bg-copper ring-4 ring-copper/25" : "bg-paper/50"
+                  event.id === selected.id ? "bg-copper ring-4 ring-copper/25" : "bg-ink/40"
                 }`}
                 style={{ left: `${((event.year - expansionStart) / (expansionEnd - expansionStart)) * 100}%` }}
                 aria-hidden="true"
@@ -207,7 +207,7 @@ export default function ExpansionMap() {
               })}
             />
           </div>
-          <div className="flex justify-between font-sans text-sm text-paper/40" aria-hidden="true">
+          <div className="flex justify-between font-sans text-sm text-ink/50" aria-hidden="true">
             <span>{expansionStart}</span>
             <span>{expansionEnd}</span>
           </div>
@@ -224,7 +224,7 @@ export default function ExpansionMap() {
                     className={`px-1 py-1.5 font-sans text-base transition-colors ${
                       active
                         ? "text-copperlight underline decoration-copper decoration-2 underline-offset-8"
-                        : "text-paper/60 hover:text-paper"
+                        : "text-ink/60 hover:text-ink"
                     }`}
                   >
                     {event.shortTitle}
@@ -234,11 +234,11 @@ export default function ExpansionMap() {
             })}
           </ul>
 
-          <ul className="mt-7 space-y-2 text-sm text-paper/60" aria-label={ui.legendGroupLabel}>
+          <ul className="mt-7 space-y-2 text-sm text-ink/60" aria-label={ui.legendGroupLabel}>
             {TERRITORY_REGIONS.filter((r) => r.id !== "original").map((region) => (
               <li key={region.id} className="flex items-center gap-3">
-                <span className="h-3 w-3 shrink-0 border border-paper/30" style={{ backgroundColor: region.fill }} aria-hidden="true" />
-                <span className={`font-sans text-base ${region.fromYear <= year ? "text-paper/80" : "text-paper/35"}`}>
+                <span className="h-3 w-3 shrink-0 border border-ink/30" style={{ backgroundColor: region.fill }} aria-hidden="true" />
+                <span className={`font-sans text-base ${region.fromYear <= year ? "text-ink/85" : "text-ink/40"}`}>
                   {regionLabel(region.id)}
                 </span>
               </li>

@@ -101,7 +101,7 @@ export default function MigrationRoutes() {
               return (
                 <g>
                   <circle cx={sx} cy={sy} r="6" fill="#EFE7D3" stroke="#131110" strokeWidth="2" />
-                  <text x={sx - 12} y={sy - 14} textAnchor="end" fill="#131110" fontSize="14" letterSpacing="1.5" fontFamily="Newsreader, Georgia, serif">
+                  <text x={sx - 12} y={sy - 14} textAnchor="end" fill="#131110" fontSize="14" letterSpacing="1.5" fontFamily="Playfair Display, Georgia, serif">
                     {ui.trailheadLabel}
                   </text>
                   <circle cx={ex} cy={ey} r="7" fill="#A85936" stroke="#EFE7D3" strokeWidth="2.5" />
@@ -112,7 +112,7 @@ export default function MigrationRoutes() {
                     fill="#A85936"
                     fontSize="15"
                     letterSpacing="2"
-                    fontFamily="Newsreader, Georgia, serif"
+                    fontFamily="Playfair Display, Georgia, serif"
                     style={{ paintOrder: "stroke", stroke: "rgba(246,240,225,0.9)", strokeWidth: 4 }}
                   >
                     {selected.toLabel.toUpperCase()}
@@ -135,15 +135,15 @@ export default function MigrationRoutes() {
               <dl className="mt-7 space-y-5">
                 <div>
                   <dt className="font-sans text-sm font-medium text-ink/55">{ui.panelLabels.who}</dt>
-                  <dd className="mt-1.5 leading-relaxed text-ink/80">{selected.who}</dd>
+                  <dd className="mt-1.5 font-serif text-lg leading-relaxed text-ink/85">{selected.who}</dd>
                 </div>
                 <div>
                   <dt className="font-sans text-sm font-medium text-ink/55">{ui.panelLabels.why}</dt>
-                  <dd className="mt-1.5 leading-relaxed text-ink/80">{selected.why}</dd>
+                  <dd className="mt-1.5 font-serif text-lg leading-relaxed text-ink/85">{selected.why}</dd>
                 </div>
                 <div className="border-l-2 border-rust pl-4">
                   <dt className="font-sans text-sm font-medium text-rust">{ui.panelLabels.transformed}</dt>
-                  <dd className="mt-1.5 font-display text-[15px] italic leading-relaxed text-ink/75">
+                  <dd className="mt-1.5 font-serif text-lg italic leading-relaxed text-ink/75">
                     {selected.transformation}
                   </dd>
                 </div>

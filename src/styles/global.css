@@ -8,17 +8,29 @@
   }
 
   body {
-    @apply bg-ink text-paper font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
     text-rendering: optimizeLegibility;
   }
 
+  section[id],
+  div[id="capstone-timeline"] {
+    scroll-margin-top: 118px;
+  }
+
+  .nav-active {
+    color: #a34732 !important;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
   ::selection {
-    background: #c07f45;
-    color: #131110;
+    background: #a34732;
+    color: #f2ebdd;
   }
 
   :focus-visible {
-    outline: 2px solid #dea964;
+    outline: 2px solid #a34732;
     outline-offset: 3px;
   }
 
@@ -26,12 +38,12 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #131110;
+    background: #f2ebdd;
   }
   ::-webkit-scrollbar-thumb {
-    background: #3a342b;
+    background: #b8a888;
     border-radius: 8px;
-    border: 2px solid #131110;
+    border: 2px solid #f2ebdd;
   }
 }
 
@@ -75,9 +87,9 @@ input[type="range"].timeline-range::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #c07f45;
-  border: 3px solid #efe7d3;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  background: #a34732;
+  border: 3px solid #f2ebdd;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
   transition: transform 160ms ease;
 }
 input[type="range"].timeline-range::-webkit-slider-thumb:hover {
@@ -91,9 +103,9 @@ input[type="range"].timeline-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #c07f45;
-  border: 3px solid #efe7d3;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  background: #a34732;
+  border: 3px solid #f2ebdd;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 
 /* ---- Scroll cue line ---- */

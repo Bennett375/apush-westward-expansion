@@ -28,7 +28,6 @@ export const presentation = {
   skipLink: content.site.skipLink,
 
   wordmark: content.site.wordmark,
-  wordmarkSuffix: content.site.wordmarkSuffix,
 
   heroTitleTop: content.hero.titleTop,
   heroTitleBottom: content.hero.titleBottom,

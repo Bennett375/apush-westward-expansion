@@ -28,14 +28,14 @@ export default function PoliticalTimeline() {
   return (
     <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
       {/* Chronological selector */}
-      <ol className="relative flex flex-col border-l border-paper/20 pl-0" aria-label={ui.stepsGroupLabel}>
+      <ol className="relative flex flex-col border-l border-ink/20 pl-0" aria-label={ui.stepsGroupLabel}>
         {slaveryEvents.map((event) => {
           const isActive = event.id === activeId;
           return (
             <li key={event.id} className="relative">
               <span
                 className={`absolute -left-[5px] top-7 h-2.5 w-2.5 rounded-full transition-colors ${
-                  isActive ? "bg-copper ring-4 ring-copper/25" : "bg-paper/40"
+                  isActive ? "bg-copper ring-4 ring-copper/25" : "bg-ink/35"
                 }`}
                 aria-hidden="true"
               />
@@ -44,10 +44,10 @@ export default function PoliticalTimeline() {
                 onClick={() => setActiveId(event.id)}
                 aria-current={isActive ? "step" : undefined}
                 className={`w-full py-4 pl-8 text-left transition-colors ${
-                  isActive ? "text-paper" : "text-paper/55 hover:text-paper"
+                  isActive ? "text-ink" : "text-ink/55 hover:text-ink"
                 }`}
               >
-                <span className={`block font-display text-2xl font-light ${isActive ? "text-copperlight" : ""}`}>
+                <span className={`block font-display text-2xl font-light ${isActive ? "text-rust" : ""}`}>
                   {event.year}
                 </span>
                 <span className={`mt-1 block font-display text-lg leading-snug ${isActive ? "italic" : ""}`}>
@@ -61,21 +61,21 @@ export default function PoliticalTimeline() {
 
       {/* Detail panel */}
       <div className="min-w-0">
-        <div className="border border-paper/15 bg-coal/85 p-6 sm:p-8">
+        <div className="border border-ink/20 bg-cream p-6 sm:p-8">
           <div aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.article key={active.id} {...detailMotion}>
-                <h3 className="font-display text-3xl font-light leading-tight text-paper">
-                  {active.year} <span className="italic text-sand">— {active.title}</span>
+                <h3 className="font-display text-3xl font-light leading-tight text-ink">
+                  {active.year} <span className="italic text-rust">— {active.title}</span>
                 </h3>
-                <p className="mt-4 leading-relaxed text-paper/80">{active.body}</p>
+                <p className="mt-4 font-serif text-lg leading-relaxed text-ink/85">{active.body}</p>
               </motion.article>
             </AnimatePresence>
           </div>
 
           {/* Balance meter */}
-          <div className="mt-7 border-t border-paper/10 pt-5">
-            <p className="font-sans text-sm text-paper/50">
+          <div className="mt-7 border-t border-ink/15 pt-5">
+            <p className="font-sans text-sm text-ink/55">
               {ui.balanceHeading}
             </p>
             <div className="mt-3 grid grid-cols-3 gap-1.5" aria-hidden="true">
@@ -89,20 +89,20 @@ export default function PoliticalTimeline() {
                         : i === 1
                           ? "bg-copper"
                           : "bg-rust"
-                      : "bg-paper/15"
+                      : "bg-ink/15"
                   }`}
                 />
               ))}
             </div>
-            <p className="mt-2.5 font-display text-lg italic text-copperlight">
+            <p className="mt-2.5 font-display text-lg italic text-rust">
               {active.balanceLabel}
             </p>
           </div>
         </div>
 
         {/* Schematic: Louisiana Purchase & the 36°30′ line */}
-        <div className="mt-6 border border-paper/15 bg-coal/60 p-5 sm:p-6">
-          <p className="font-display text-xl italic text-paper/75">
+        <div className="mt-6 border border-ink/20 bg-cream p-5 sm:p-6">
+          <p className="font-display text-xl italic text-ink/70">
             {ui.diagramTitle}
           </p>
           <svg viewBox="0 0 520 250" className="mt-4 h-auto w-full" role="img"
@@ -110,33 +110,33 @@ export default function PoliticalTimeline() {
             {/* territory frame: Mississippi edge right (wavy), Rockies left (jagged) */}
             <path
               d="M120 24 L400 24 C392 84 408 150 396 226 L120 226 L104 170 L126 132 L100 96 L120 58 Z"
-              fill="rgba(192,127,69,0.14)"
-              stroke="rgba(239,231,211,0.55)"
+              fill="rgba(163,71,50,0.10)"
+              stroke="rgba(41,41,35,0.55)"
               strokeWidth="1.5"
             />
             {/* 36°30′ line */}
             <line
               x1="112" y1="172" x2="402" y2="172"
-              stroke={active.missouriLineInForce ? "#DEA964" : "rgba(168,89,54,0.35)"}
+              stroke={active.missouriLineInForce ? "#A34732" : "rgba(168,89,54,0.35)"}
               strokeWidth={active.missouriLineInForce ? 3 : 3}
               strokeDasharray={active.missouriLineInForce ? undefined : "7 6"}
               style={{ transition: "stroke 500ms ease" }}
             />
             {!active.missouriLineInForce && (
-              <text x="400" y="158" textAnchor="end" fill="#C46A4A" fontSize="15" letterSpacing="2" fontFamily="Newsreader, Georgia, serif">
+              <text x="400" y="158" textAnchor="end" fill="#C46A4A" fontSize="15" letterSpacing="2" fontFamily="Playfair Display, Georgia, serif">
                 {ui.repealedLabel}
               </text>
             )}
-            <text x="262" y="150" textAnchor="middle" fill="rgba(239,231,211,0.75)" fontSize="14" letterSpacing="2" fontFamily="Newsreader, Georgia, serif">
+            <text x="262" y="150" textAnchor="middle" fill="rgba(41,41,35,0.75)" fontSize="14" letterSpacing="2" fontFamily="Playfair Display, Georgia, serif">
               {ui.northLabel}
             </text>
-            <text x="262" y="206" textAnchor="middle" fill="rgba(239,231,211,0.6)" fontSize="14" letterSpacing="2" fontFamily="Newsreader, Georgia, serif">
+            <text x="262" y="206" textAnchor="middle" fill="rgba(41,41,35,0.6)" fontSize="14" letterSpacing="2" fontFamily="Playfair Display, Georgia, serif">
               {ui.southLabel}
             </text>
-            <text x="412" y="128" fill="rgba(239,231,211,0.5)" fontSize="12" letterSpacing="2" fontFamily="Newsreader, Georgia, serif" transform="rotate(90 412 128)">
+            <text x="412" y="128" fill="rgba(41,41,35,0.5)" fontSize="12" letterSpacing="2" fontFamily="Playfair Display, Georgia, serif" transform="rotate(90 412 128)">
               {ui.mississippiLabel}
             </text>
-            <text x="262" y="14" textAnchor="middle" fill="rgba(239,231,211,0.45)" fontSize="12" letterSpacing="2" fontFamily="Newsreader, Georgia, serif">
+            <text x="262" y="14" textAnchor="middle" fill="rgba(41,41,35,0.45)" fontSize="12" letterSpacing="2" fontFamily="Playfair Display, Georgia, serif">
               {ui.territoryLabel}
             </text>
           </svg>

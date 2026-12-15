@@ -6,21 +6,19 @@ import { narrative } from "../../data/narrative";
 const copy = narrative.acquiring;
 ---
 
-<section id="acquiring" aria-labelledby="acquiring-heading" class="relative overflow-hidden bg-ink py-24 sm:py-32">
-  <div class="cartographic-grid absolute inset-0" aria-hidden="true"></div>
-  <div class="grain pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden="true"></div>
+<section id="acquiring" aria-labelledby="acquiring-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-32">
 
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
-    <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} client:load>
+    <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
       <span id="acquiring-heading">{copy.title}</span>
     </SectionHeading>
 
     <div class="mt-10 max-w-3xl">
-      <p class="font-display text-xl leading-relaxed text-paper/90 sm:text-2xl">
+      <p class="font-serif text-[1.4rem] leading-relaxed text-ink/90">
         {copy.lead}
       </p>
-      <p class="mt-5 leading-relaxed text-paper/65">{copy.body}</p>
-      <h3 class="mt-8 font-display text-2xl text-copperlight">{copy.interactiveHint}</h3>
+      <p class="mt-5 font-serif text-lg leading-relaxed text-ink/75">{copy.body}</p>
+      <h3 class="mt-8 font-display text-2xl text-rust">{copy.interactiveHint}</h3>
     </div>
 
     <div class="mt-10">

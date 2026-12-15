@@ -87,7 +87,6 @@ export interface Content {
     pageDescription: string;
     skipLink: string;
     wordmark: string;
-    wordmarkSuffix: string;
     navLinks: NavLink[];
     primaryCta: NavLink;
     secondaryCta: NavLink;
@@ -125,7 +124,7 @@ export interface Content {
     geography: string;
     region: string;
   };
-  chapters: {
+  Sections: {
     vision: ChapterCopy;
     acquiring: ChapterCopy;
     movement: ChapterCopy;

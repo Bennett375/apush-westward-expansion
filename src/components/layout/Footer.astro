@@ -5,12 +5,12 @@ import { content, fillTemplate } from "../../data/content";
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-paper/10 bg-[#0d0c0a]">
+<footer class="border-t border-aged bg-paper">
   <div class="mx-auto max-w-shell px-5 py-12 sm:px-8 lg:px-12">
     <div class="flex flex-wrap items-start justify-between gap-8">
       <div>
-        <p class="font-display text-3xl font-light text-paper">{presentation.wordmark}</p>
-        <p class="mt-2 max-w-xs text-sm leading-relaxed text-paper/55">
+        <p class="font-display text-3xl font-semibold text-ink">{presentation.wordmark}</p>
+        <p class="mt-2 max-w-xs text-sm leading-relaxed text-ink/60">
           {content.site.footer.tagline}
         </p>
       </div>
@@ -19,25 +19,25 @@ const year = new Date().getFullYear();
         {presentation.navLinks.map((link) => (
           <a
             href={link.href}
-            class="font-mono text-[11px] uppercase tracking-widest2 text-paper/65 transition-colors hover:text-paper"
+            class="font-sans text-base text-ink/65 transition-colors hover:text-rust"
           >
             {link.label}
           </a>
         ))}
         <a
           href="#sources"
-          class="font-mono text-[11px] uppercase tracking-widest2 text-paper/65 transition-colors hover:text-paper"
+          class="font-sans text-base text-ink/65 transition-colors hover:text-rust"
         >
           {content.site.footer.sourcesLink}
         </a>
       </nav>
     </div>
 
-    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-paper/10 pt-6">
-      <p class="font-mono text-[10px] uppercase tracking-widest2 text-paper/40">
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-aged pt-6">
+      <p class="font-sans text-sm text-ink/50">
         {fillTemplate(content.site.footer.copyrightTemplate, { year, wordmark: presentation.wordmark })}
       </p>
-      <p class="font-mono text-[10px] uppercase tracking-widest2 text-paper/40">
+      <p class="font-sans text-sm text-ink/50">
         {content.site.footer.builtWith}
       </p>
     </div>

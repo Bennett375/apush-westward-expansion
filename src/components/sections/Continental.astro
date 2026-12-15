@@ -9,10 +9,10 @@ const copy = narrative.continental;
 
 {/* Chapter Six — reflective close: the locomotives-meet plate framed like an
     exhibit print, then narrative and the capstone chronology. */}
-<section id="continental" aria-labelledby="continental-heading" class="relative bg-ink pt-24 sm:pt-32">
+<section id="continental" aria-labelledby="continental-heading" class="relative bg-paper pt-24 text-ink sm:pt-32">
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
     <figure class="mx-auto max-w-2xl">
-      <div class="border border-paper/25 bg-coal p-2.5">
+      <div class="border border-aged bg-cream p-2.5">
         <img
           src={imagery.railroad}
           alt={imagery.railroadAlt}
@@ -22,24 +22,24 @@ const copy = narrative.continental;
         />
       </div>
       <figcaption class="mt-4 text-center">
-        <span class="block font-display text-lg italic leading-relaxed text-paper/85">{copy.bannerCaption}</span>
-        <span class="mt-1 block text-sm text-paper/45">{plateCaptions.promontoryMeeting}</span>
+        <span class="block font-display text-lg italic leading-relaxed text-ink/85">{copy.bannerCaption}</span>
+        <span class="mt-1 block text-sm text-ink/55">{plateCaptions.promontoryMeeting}</span>
       </figcaption>
     </figure>
 
     <div class="mt-20 max-w-3xl sm:mt-24">
-      <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} client:load>
+      <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
         <span id="continental-heading">{copy.title}</span>
       </SectionHeading>
-      <p class="mt-8 font-display text-xl leading-relaxed text-paper/90 sm:text-2xl">
+      <p class="mt-8 font-serif text-[1.4rem] leading-relaxed text-ink/90">
         {copy.lead}
       </p>
-      <p class="mt-5 leading-relaxed text-paper/65">{copy.body}</p>
+      <p class="mt-5 font-serif text-lg leading-relaxed text-ink/75">{copy.body}</p>
     </div>
   </div>
 
   {/* Capstone chronology — reusable Timeline island, 1862–1890 */}
-  <div class="mt-16 border-t border-paper/10">
+  <div class="mt-16 border-t border-aged">
     {/* Heading/labels default from content.json `capstone.*` */}
     <Timeline client:load id="capstone-timeline" padClass="py-16 sm:py-20" />
   </div>

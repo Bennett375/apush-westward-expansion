@@ -8,16 +8,16 @@ const copy = narrative.vision;
 
 {/* Chapter One — painting first: Gast's "American Progress" fills the opening
     as the ideology made visible; the explanatory text follows beneath it. */}
-<section id="vision" aria-labelledby="vision-heading" class="relative overflow-hidden bg-ink py-24 sm:py-32">
+<section id="vision" aria-labelledby="vision-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-32">
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
     <div class="text-center">
-      <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} client:load>
+      <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
         <span id="vision-heading">{copy.title}</span>
       </SectionHeading>
     </div>
 
     <figure class="mx-auto mt-12 max-w-5xl">
-      <div class="border border-paper/25 bg-coal p-2.5">
+      <div class="border border-aged bg-cream p-2.5">
         <img
           src={imagery.vision}
           alt={imagery.visionAlt}
@@ -27,21 +27,21 @@ const copy = narrative.vision;
         />
       </div>
       <figcaption class="mt-4 text-center">
-        <span class="font-display text-lg italic text-paper/85">
+        <span class="font-display text-lg italic text-ink/85">
           {copy.captionLeft} · {copy.captionRight}
         </span>
-        <span class="mx-auto mt-1 block max-w-2xl text-sm leading-relaxed text-paper/50">{plateCaptions.americanProgress}</span>
+        <span class="mx-auto mt-1 block max-w-2xl text-sm leading-relaxed text-ink/55">{plateCaptions.americanProgress}</span>
       </figcaption>
     </figure>
 
     <div class="mx-auto mt-16 grid max-w-5xl gap-8 text-left md:grid-cols-2 md:gap-12">
-      <p class="font-display text-xl leading-relaxed text-paper/90 sm:text-2xl">
+      <p class="font-serif text-[1.4rem] leading-relaxed text-ink/90">
         {copy.lead}
       </p>
-      <p class="leading-relaxed text-paper/65 md:pt-2">{copy.body}</p>
+      <p class="font-serif text-lg leading-relaxed text-ink/75 md:pt-2">{copy.body}</p>
     </div>
 
-    <p class="mx-auto mt-16 max-w-3xl text-center font-display text-3xl font-light italic leading-snug text-sand sm:text-4xl">
+    <p class="mx-auto mt-16 max-w-3xl text-center font-display text-3xl italic leading-snug text-rust sm:text-4xl">
       {copy.pullLine}
     </p>
   </div>

@@ -119,10 +119,10 @@ export default function Timeline({
                     {selected.region}
                   </p>
                 </div>
-                <p className="mt-5 text-base leading-relaxed text-paper/85 sm:text-lg">
+                <p className="mt-5 font-serif text-lg leading-relaxed text-paper/85">
                   {selected.summary}
                 </p>
-                <p className="mt-6 border-l-2 border-copper pl-4 font-display text-sm italic leading-relaxed text-paper/60">
+                <p className="mt-6 border-l-2 border-copper pl-4 font-serif text-base italic leading-relaxed text-paper/65">
                   {selected.note}
                 </p>
               </motion.article>

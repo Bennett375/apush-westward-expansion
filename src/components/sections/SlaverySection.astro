@@ -8,23 +8,23 @@ const copy = narrative.slavery;
 
 {/* Chapter Five — legislation examined like a broadsheet: double rule,
     narrow single column of text, then the political timeline. */}
-<section id="slavery" aria-labelledby="slavery-heading" class="relative overflow-hidden bg-ink py-24 sm:py-32">
+<section id="slavery" aria-labelledby="slavery-heading" class="relative overflow-hidden bg-paper py-24 text-ink sm:py-32">
   <div class="absolute inset-x-0 top-0" aria-hidden="true">
     <div class="h-[3px] bg-copper/70"></div>
-    <div class="mt-[3px] h-px bg-paper/30"></div>
+    <div class="mt-[3px] h-px bg-aged"></div>
   </div>
 
   <div class="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
-    <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} client:load>
+    <SectionHeading eyebrow={`${copy.eyebrow} · ${copy.duration}`} tone="light" client:load>
       <span id="slavery-heading">{copy.title}</span>
     </SectionHeading>
 
     <div class="mt-10 max-w-3xl">
-      <p class="font-display text-xl leading-relaxed text-paper/90 sm:text-2xl">
+      <p class="font-serif text-[1.4rem] leading-relaxed text-ink/90">
         {copy.lead}
       </p>
-      <p class="mt-5 leading-relaxed text-paper/65 first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-copperlight">{copy.body}</p>
-      <h3 class="mt-8 font-display text-2xl text-copperlight">{copy.interactiveHint}</h3>
+      <p class="mt-5 font-serif text-lg leading-relaxed text-ink/75 first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-copperlight">{copy.body}</p>
+      <h3 class="mt-8 font-display text-2xl text-rust">{copy.interactiveHint}</h3>
     </div>
 
     <div class="mt-6">
