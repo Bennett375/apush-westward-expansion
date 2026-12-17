@@ -40,7 +40,7 @@
     },
     "footer": {
       "navLabel": "Footer",
-      "tagline": "A look at how the United States expanded westward, and what that expansion meant for the people who already lived there.",
+      "tagline": "A look at how the United States expanded westward, and how that expansion reshaped the country.",
       "sourcesLink": "Sources",
       "builtWith": "Astro · React · Motion · Tailwind",
       "copyrightTemplate": "© {year} {wordmark} — Bennett Lien"
@@ -76,7 +76,7 @@
       "duration": "",
       "title": "The Vision of Expansion",
       "lead": "By the 1840s, many Americans had come to believe that the United States was destined to stretch across the continent. In 1845, journalist John L. O'Sullivan gave this belief a name: Manifest Destiny. The idea presented expansion as something inevitable, and, more importantly, as something justified.",
-      "body": "There were practical reasons for moving west. Land, resources, trade, and access to the Pacific all offered considerable opportunities. However, Manifest Destiny rested on another assumption: that the West was available for the United States to take. This largely disregarded the Native nations already living there, while also leaving a question that would become increasingly difficult to resolve: would slavery expand into the new territories? For some Americans, expansion meant the possibility of a new life. For others, it meant the loss of their land, rights, and ability to govern themselves.",
+      "body": "There were practical reasons for moving west. Land, resources, trade, and access to the Pacific all offered considerable opportunities. Manifest Destiny gave these ambitions a broader justification, presenting expansion as both inevitable and deserved. The idea also left a question that would become increasingly difficult to resolve: would slavery expand into the new territories? For some Americans, expansion meant the possibility of a new life. For others, it meant the loss of land, rights, and political independence.",
       "pullLine": "...",
       "captionLeft": "A promise of opportunity",
       "captionRight": "A history of displacement"
@@ -86,7 +86,7 @@
       "duration": "",
       "title": "Acquiring the Continent",
       "lead": "Between 1803 and 1853, the United States acquired control over a vast amount of territory in North America. The Louisiana Purchase from France nearly doubled the country's claimed size. The Lewis and Clark expedition then traveled west to the Pacific, Texas joined the Union, and a treaty with Britain settled the competing U.S. and British claims to Oregon. Finally, war with Mexico brought California and much of the Southwest under American control.",
-      "body": "These acquisitions gave the United States more land, resources, and influence. However, the territory was not unoccupied. Native nations and Mexican communities had lived there long before the United States claimed it, and the transfer of political control did not mean that these people simply disappeared. Each new territory also brought the question of slavery back into national politics, where it became an increasingly difficult issue to settle.",
+      "body": "These acquisitions gave the United States more land, resources, and influence. They also brought new populations and political questions under American authority, including the future of slavery in the territories. The consequences of these transfers would continue to shape national politics for decades.",
       "interactiveHint": "The expansion of U.S. territory over time"
     },
     "movement": {
@@ -94,7 +94,7 @@
       "duration": "",
       "title": "The Movement West",
       "lead": "Claiming territory on a map and actually settling it are two rather different things. Thousands of people traveled west along routes such as the Oregon and California Trails, while traders used the Santa Fe Trail to reach markets in New Mexico. Some hoped to find farmland or establish businesses; others traveled to California after gold was discovered there in 1848. These journeys often took months, and were by no means easy.",
-      "body": "As more settlers arrived, farms, towns, forts, and trading posts began to spread across the region. However, these routes did not pass through uninhabited land. Many crossed Native homelands and followed paths that Indigenous people had used for generations. Settlement therefore changed the landscape, but it also placed increasing pressure on the communities that were already there.",
+      "body": "As more settlers arrived, farms, towns, forts, and trading posts began to spread across the region. The growth of these settlements changed local economies and landscapes, while increasing pressure on the communities already living there.",
       "interactiveHint": "The Trails West",
       "caption": "The land settlers hoped to claim was already home to other communities."
     },
@@ -153,7 +153,7 @@
         "shortTitle": "1803 · Louisiana",
         "regionId": "louisiana",
         "description": "The United States purchased France's claim to a vast area west of the Mississippi for about $15 million, nearly doubling the territory it claimed.",
-        "significance": "The purchase greatly expanded U.S. territorial claims. However, many Native nations already lived on this land, and they were not consulted as part of the agreement."
+        "significance": "The purchase greatly expanded U.S. territorial claims and gave the federal government a much larger role in western affairs."
       },
       {
         "id": "lewis-clark",
@@ -181,7 +181,7 @@
         "shortTitle": "1846 · Oregon",
         "regionId": "oregon",
         "description": "Britain and the United States settled their competing claims to the Oregon Country. Under the treaty, the border followed the 49th parallel westward to the Pacific.",
-        "significance": "The agreement avoided a war with Britain. However, the region was already home to Native nations, and Indigenous people and traders had traveled through it for generations."
+        "significance": "The agreement avoided a war with Britain and established the boundary that would shape the region's later development."
       },
       {
         "id": "mexican-cession",
@@ -221,7 +221,7 @@
         "toLabel": "Willamette Valley, Oregon",
         "who": "Many travelers were farming families who made the journey in wagon trains. Groups generally departed in the spring, and the trip took about five months.",
         "why": "Many hoped to find fertile farmland in the Willamette Valley at a price they could afford, and to establish a life with greater independence.",
-        "transformation": "Towns, ferries, and forts developed along the route. Settlement also placed greater pressure on Native nations, whose homelands and established travel routes crossed the trail."
+        "transformation": "Towns, ferries, and forts developed along the route. The steady flow of settlers transformed the Willamette Valley and helped establish new agricultural communities."
       },
       {
         "id": "california",
@@ -353,13 +353,13 @@
     "eyebrow": "Capstone — 1862–1890",
     "title": "A connected country — and the costs of connection",
     "chipLabel": "1862–1890 · One generation",
-    "footNote": "From the Homestead and railway laws of 1862 to the Census Bureau's report in 1890, the development of new infrastructure and the loss of Native land occurred alongside one another.",
+    "footNote": "From the Homestead and railway laws of 1862 to the Census Bureau's report in 1890, new infrastructure, migration, and federal land policy reshaped the West.",
     "ui": {
       "previous": "Previous",
       "nextEvent": "Next event",
       "scrubberGroupLabel": "Timeline scrubber",
       "scrubberAriaLabel": "Scrub through the years",
-        "milestonesGroupLabel": "Milestones",
+      "milestonesGroupLabel": "Milestones",
       "valueTextTemplate": "{year}: {title}"
     },
     "events": [
@@ -373,7 +373,7 @@
         "category": "Land & Infrastructure",
         "region": "National",
         "summary": "During the Civil War, Congress offered 160-acre homestead claims to settlers who agreed to farm the land for five years. It also provided support for the Union Pacific and Central Pacific railroads as they constructed a line across the country.",
-        "note": "Much of the land treated as public land had already been taken from Native nations, whether through treaties, political pressure, or force. These laws then made that land available to settlers and railroad companies."
+        "note": "Much of the land classified as public land had entered federal control through treaties, political pressure, or force. The Homestead Act and railway legislation then made large areas available to settlers and railroad companies."
       },
       {
         "id": "transcontinental-1869",
@@ -384,7 +384,7 @@
         "category": "Infrastructure",
         "region": "Promontory Summit, Utah Territory",
         "summary": "The Union Pacific and Central Pacific railroads met in Utah on May 10, 1869. Travel across the country became considerably faster, while trade, migration, and national markets continued to grow.",
-        "note": "Immigrant workers constructed much of the railroad, including many Irish workers on the Union Pacific and Chinese workers on the Central Pacific. The railroad also crossed Native lands, at a time when Indigenous communities were being forced from their homelands."
+        "note": "Immigrant workers built much of the railroad, including many Irish workers on the Union Pacific and Chinese workers on the Central Pacific. Their labor was central to connecting the country by rail."
       },
       {
         "id": "dawes-1887",
@@ -394,7 +394,7 @@
         "period": "Gilded Age",
         "category": "Federal Indian Policy",
         "region": "National",
-        "summary": "The Dawes Act divided many tribal lands into individual allotments. Land remaining after the allotments was then made available for non-Native settlement and purchase. The policy was presented as a means of assimilating Native people, although it weakened tribal landholding and sovereignty.",
+        "summary": "The Dawes Act divided many tribal lands into individual allotments. Land remaining after the allotments was then made available for non-Native settlement and purchase. The policy was presented as a means of assimilating Native people, weakening tribal landholding and sovereignty.",
         "note": "By 1934, Native nations had lost tens of millions of acres through allotment. In this sense, the loss of Native land continued long after the transcontinental railroad had been completed."
       },
       {
@@ -448,7 +448,7 @@
     "trailOfTears": "A painting of Cherokee families on horseback and in wagons being forced west during the removal of 1838 to 1839"
   },
   "imageryCaptions": {
-    "americanProgress": "John Gast, American Progress (1872): Columbia carries a schoolbook and telegraph wire westward; settlement spreads behind her, Native peoples and buffalo fall back at left.",
+    "americanProgress": "John Gast, American Progress (1872): Columbia carries a schoolbook and telegraph wire westward as settlement, railroads, and new communities spread across the continent.",
     "southPlatte": "Emigrant trains crossing the South Platte plains. Watercolor signed at lower left: W. H. Jackson.",
     "trailOfTears": "Cherokee families forced west during the removal of 1838–1839.",
     "promontoryMeeting": "Two locomotives meet as wagon trains and riders look on. Image: Bettmann Archive, via Getty Images, as supplied for this project."
