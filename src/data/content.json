@@ -4,7 +4,7 @@
     "pageTitle": "Westward Expansion — Growth, Opportunity, and the Costs",
     "pageDescription": "The United States expanded westward, creating opportunities for some while taking land and political power from others.",
     "skipLink": "Skip to content",
-    "wordmark": "Westward",
+    "wordmark": "Westward Expansion",
     "navLinks": [
       {
         "label": "Vision",
@@ -209,8 +209,8 @@
     "mapAriaTemplate": "Map of the {name} corridor, from {from} to {to}",
     "trailheadLabel": "MISSOURI RIVER",
     "panelLabels": {
-      "who": "Who traveled",
-      "why": "Why they went",
+      "who": "Who",
+      "why": "Why",
       "transformed": "What changed"
     },
     "routes": [
